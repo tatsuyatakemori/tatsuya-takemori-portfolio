@@ -363,6 +363,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   internationalConferences: [
+    { authors: "Yuma Kishi, Tatsuya Takemori, Ryosuke Nakajima, Kosaku Namikawa", title: "Botanical Intelligence: Infrastructure as Stance in a Distributed Forest of Small Machine Minds", venue: "Proceedings of the SIGGRAPH Asia 2026 Art Papers", vol: "pp.1–4", year: "2026", url: "https://dl.acm.org/doi/10.1145/3829215.3843694" },
     { authors: "T. Takemori et al.", title: "Development of FUHGA2, FUHGA3 and YAGURA for Inspection and Rescue activity and evaluation in World Robot Summit 2020", venue: "AROB 27th'22", year: "2022" },
     { authors: "X. Wang, T. Takemori et al.", title: "Autonomous Navigation of Mobile Manipulator FUHGA3 and Evaluation in RoboCupRescue 2021", venue: "AROB 27th'22", year: "2022" },
     { authors: "Belal Elsayed, Tatsuya Takemori, Fumitoshi Matsuno", title: "Snake Robot Locomotion with Locked-Joint and Free-Joint Failures", venue: "SWARM 2021 (DARS-SWARM2021)", year: "2021", url: "https://easychair.org/smart-program/DARS-SWARM2021/", relatedLinks: [{ label: "Best Student Paper Award", url: "https://www21.swarm-systems.org/awards" }] },
