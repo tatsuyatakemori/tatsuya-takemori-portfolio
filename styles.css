@@ -9,6 +9,7 @@
   --space:clamp(28px,3.7vw,58px);
   --gap:clamp(6px,.64vw,11px);
   --works-bar:clamp(55px,7.6vh,80px);
+  --tabs-height:0px;
   font-family:"Segoe UI","Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif;
   font-kerning:normal;
   color:var(--ink);
@@ -25,7 +26,7 @@ button{border:none;padding:0;cursor:pointer;background:none}
 [hidden],dialog:not([open]){display:none!important}
 .skip{position:fixed;left:12px;top:12px;z-index:30;background:var(--ink);color:white;padding:12px;transform:translateY(-180%)}
 .skip:focus{transform:none;color:white}
-.shell{width:min(92.6%,1640px);margin:auto}
+.shell{width:min(92.6%,1280px);margin:auto}
 .site-header{display:flex;align-items:center;min-height:clamp(76px,10.5vh,114px);padding:12px 0}
 .profile-heading{display:flex;flex:1;align-items:center;justify-content:space-between;gap:24px}
 .site-header h1{display:flex;align-items:baseline;gap:19px;line-height:1.4;font-size:clamp(25px,2.15vw,33px);letter-spacing:.055em}
@@ -35,8 +36,12 @@ button{border:none;padding:0;cursor:pointer;background:none}
 .company{display:block;margin-top:2px}
 .affiliation a,.navigation a,.works-navigation a,.image-caption a,.publication h4 a,.research-heading a,.video{text-decoration:none}
 .affiliation a:hover,.image-caption a:hover,.publication h4 a:hover,.research-heading a:hover,.video:hover,.works-navigation a:hover{text-decoration:underline}
-.navigation{display:flex;justify-content:space-between;align-items:stretch;gap:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.navigation a{display:flex;align-items:baseline;gap:8px;line-height:1.5;border-bottom:2px solid transparent;padding:clamp(12px,1.7vh,20px) 0 clamp(10px,1.45vh,17px)}
+/* Reserve the sticky tabs when following an anchor or focusing a control. */
+@media screen{
+  html.portfolio{--tabs-height:clamp(46px,5.6vh,58px);scroll-padding-top:var(--tabs-height)}
+}
+.navigation{position:sticky;top:0;z-index:20;height:var(--tabs-height);background:var(--paper);display:flex;justify-content:space-between;align-items:stretch;gap:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.navigation a{display:flex;align-items:center;gap:8px;line-height:1.5;border-bottom:2px solid transparent;padding-top:2px}
 .nav-ja{order:-1;font-size:13px}
 .nav-en{color:var(--muted);font-size:11.5px}
 .navigation a[aria-current=page],.navigation a:hover{border-color:var(--ink)}
@@ -55,6 +60,11 @@ button{border:none;padding:0;cursor:pointer;background:none}
 .column-heading span{font-size:12px;color:var(--muted);letter-spacing:.01em;font-weight:400}
 .column-heading .count{margin-left:auto;font-variant-numeric:tabular-nums}
 .about-content,.contact-content{font-size:15px;line-height:1.95;letter-spacing:.01em;line-break:strict;text-wrap:pretty;padding-top:17px}
+.profile-column{max-width:46rem;margin-inline:auto}
+.profile-history{margin-top:26px}
+@media(min-width:761px){
+  .about-content{font-size:16px;line-height:2}
+}
 .about-content>p+p,.contact-content>p+p{margin-top:1.1em}
 .about-actions{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:22px}
 .profile-history ol,.profile-history dl{list-style:none;margin:0;padding:0}
@@ -140,7 +150,7 @@ button{border:none;padding:0;cursor:pointer;background:none}
 #works{position:relative;isolation:isolate;padding-top:0}
 @media screen{.section-head,#production>.subheading:first-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0}}
 .works-navigation,.filters{display:flex;align-items:center;min-height:var(--works-bar)}
-.works-navigation{position:sticky;top:0;z-index:9;gap:28px;background:var(--paper)}
+.works-navigation{position:sticky;top:var(--tabs-height);z-index:9;gap:28px;background:var(--paper)}
 .works-navigation a{display:flex;position:relative;align-items:center;min-height:44px;font-size:13px;color:var(--muted)}
 .works-navigation a[aria-current=location]{color:var(--ink)}
 .works-navigation a[aria-current=location]:after{content:"";position:absolute;bottom:7px;inset-inline:0;height:1px;background:currentColor}
@@ -150,7 +160,8 @@ button{border:none;padding:0;cursor:pointer;background:none}
 .filters select{width:108px}
 .filters p{order:-1;white-space:nowrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 #no-results{margin:28px 0;line-height:1.8}
-[data-work-panel],.work,.work-image,.research-work{scroll-margin-top:calc(var(--works-bar) + 18px)}
+[data-work-panel],.work,.work-image,.research-work,[data-work-panel] a,.filters input,.filters select{scroll-margin-top:calc(var(--works-bar) + 18px)}
+#production{scroll-margin-top:360px}
 [data-work-panel]+[data-work-panel]{max-width:1120px;margin:64px auto 0;padding-top:38px;border-top:1px solid var(--line)}
 [data-work-panel]>:first-child{margin-top:0}
 .section-next{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;margin-top:24px;border-bottom:1px solid var(--line);color:var(--accent);font-size:13px;text-decoration:none}
@@ -351,7 +362,8 @@ html:has(#work-dialog[open]){overflow:hidden}
   .work-detail{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 }
 @media(max-width:950px){
-  .navigation a{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 0}
+  html.portfolio{--tabs-height:52px}
+  .navigation a{flex-direction:column;justify-content:center;gap:1px}
   .filters{gap:14px}
   .filters input{width:180px}
   .filters select{width:99px}
@@ -366,8 +378,9 @@ html:has(#work-dialog[open]){overflow:hidden}
   .site-header h1 span{margin:0}
   .affiliation{margin-top:8px;line-height:1.7;text-align:left}
   .company{display:inline-block;margin:0 0 0 12px}
+  html.portfolio{--tabs-height:92px}
   .navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-  .navigation a{min-height:44px;padding:5px 0;border-bottom-width:1px}
+  .navigation a{padding-top:1px;border-bottom-width:1px}
   .navigation a:nth-child(-n+3){box-shadow:0 1px 0 var(--line)}
   .works-navigation{min-height:44px;gap:24px}
   .filters{position:static;padding:0 0 13px;gap:12px;min-height:50px;justify-content:flex-end}
@@ -390,6 +403,10 @@ html:has(#work-dialog[open]){overflow:hidden}
   .follow-panel{margin-top:46px;padding-block:25px}
   .follow-panel h2{font-size:18px}
   .social{width:100%;display:grid;grid-template-columns:1fr 1fr}
+}
+@media screen and (max-height:460px) and (max-width:760px){
+  html.portfolio{--tabs-height:72px}
+  .navigation .nav-en{display:none}
 }
 @media(max-width:360px){
   .nav-ja,.affiliation{font-size:11px}

@@ -38,7 +38,11 @@
     const work = cards.find(card => card === target);
     gallery?.sync(work);
     if (work && gallery) return;
-    if (target || scroll) (target || document.querySelector('#main')).scrollIntoView({block: 'start', behavior: scroll && !reducedMotion.matches ? 'smooth' : 'instant'});
+    if (target || scroll) {
+      // Switch tabs immediately, even from the end of a long article.
+      const smooth = target && scroll && !reducedMotion.matches;
+      (target || document.querySelector('#main')).scrollIntoView({block:'start', behavior:smooth ? 'smooth' : 'instant'});
+    }
   }
   window.addEventListener('hashchange', () => activate());
   window.addEventListener('popstate', () => activate());
@@ -54,7 +58,8 @@
   function trackReading() {
     scrollFrame = null;
     if (worksSection.hidden) return;
-    const threshold = workNavigation.getBoundingClientRect().height + 28;
+    const {top, height} = workNavigation.getBoundingClientRect();
+    const threshold = top + height + 28;
     let current = workPanels[0];
     for (const panel of workPanels) {
       if (panel.getBoundingClientRect().top <= threshold) current = panel;
@@ -130,7 +135,8 @@
     function showPreview(card) {
       if (dialog.open || worksSection.hidden || card.hidden) return;
       const r = trigger(card).getBoundingClientRect();
-      if (r.bottom <= 0 || r.top >= window.innerHeight) return;
+      const toolbarBottom = workNavigation.getBoundingClientRect().bottom;
+      if (r.bottom <= toolbarBottom || r.top >= window.innerHeight) return;
       const gap = parseFloat(getComputedStyle(grid).columnGap);
       const width = document.documentElement.clientWidth;
       const height = window.innerHeight;
@@ -142,17 +148,17 @@
       preview.style.width = (beside ? Math.min(space, 520, Math.max(365, r.width * 1.65)) : Math.min(width - 20, 440)) + 'px';
       preview.replaceChildren(...copyInfo(card, false));
       preview.hidden = false;
-      if (preview.offsetHeight > height - 24) preview.classList.add('short');
-      if (preview.offsetHeight > height - 24) preview.querySelector('.description').remove();
+      if (preview.offsetHeight > height - toolbarBottom - 24) preview.classList.add('short');
+      if (preview.offsetHeight > height - toolbarBottom - 24) preview.querySelector('.description').remove();
       const h = preview.offsetHeight;
       const w = preview.offsetWidth;
       let x = right ? r.right + gap : r.left - gap - w;
       let y = r.top + (r.height - h) / 2;
       if (!beside) {
         x = clamp(r.left, 10, width - w - 10);
-        y = height - r.bottom > r.top ? r.bottom + gap : r.top - gap - h;
+        y = height - r.bottom > r.top - toolbarBottom ? r.bottom + gap : r.top - gap - h;
       }
-      y = clamp(y, 8, height - h - 8);
+      y = clamp(y, toolbarBottom + 8, height - h - 8);
       preview.style.left = Math.round(x) + 'px';
       preview.style.top = Math.round(y) + 'px';
       preview.style.setProperty('--pointer', clamp(r.top + r.height / 2 - y, 16, h - 16) + 'px');

@@ -92,7 +92,7 @@ const awards = ['学会賞','学内表彰','国際大会','日本大会'].map(ca
   </div>`;
 }).join('');
 const html = `<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ja" class="portfolio"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>竹森達也 / Tatsuya Takemori — Portfolio</title><meta name="description" content="${esc(d.profile.bioShort)}">
 <link rel="canonical" href="https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="竹森達也 / Tatsuya Takemori — Portfolio"><meta property="og:description" content="${esc(d.profile.bioShort)}"><meta property="og:url" content="https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/"><meta property="og:image" content="${esc(shareImageUrl)}"><meta property="og:image:type" content="${esc(shareImage.type)}"><meta property="og:image:width" content="${shareImage.width}"><meta property="og:image:height" content="${shareImage.height}"><meta property="og:image:alt" content="${esc(shareImage.alt)}"><meta name="twitter:image" content="${esc(shareImageUrl)}"><meta name="twitter:image:alt" content="${esc(shareImage.alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@rbbtake">
@@ -101,13 +101,13 @@ const html = `<!doctype html>
 <header class="site-header"><div class="profile-heading"><h1>${esc(d.profile.nameJa)}<span lang="en">${esc(d.profile.nameEn)}</span></h1><p class="affiliation">${d.profile.title.split(' / ').map(role=>`<span class="profile-role">${esc(role)}</span>`).join(' /<wbr> ')}<span class="company">${link(d.profile.affiliationUrl,d.profile.affiliation)}</span></p></div></header>
 <nav class="navigation" aria-label="メインナビゲーション">${nav.map(([id,en,ja])=>`<a href="#${id}" data-section="${id}"><span class="nav-en" lang="en">${en}</span><span class="nav-ja">${navLabel(id,ja)}</span></a>`).join('')}</nav>
 <main id="main">
-<section id="about" aria-label="プロフィール" class="spread">
-  <div>
+<section id="about" aria-label="プロフィール">
+  <div class="profile-column">
     <h2 class="column-heading">プロフィール<span lang="en">About</span></h2>
     <div class="about-content">${d.profile.bio.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    ${profileHistory}
     <div class="about-actions"><a href="#works" data-section-link="works">制作・研究を見る →</a><a href="#contact" data-section-link="contact">制作・技術の相談 →</a></div>
   </div>
-  ${profileHistory}
 </section>
 <section id="works" aria-label="制作・研究">${sectionHead('Works','制作・研究')}<nav class="works-navigation" aria-label="制作・研究の分類"><a href="#production" data-work-section="production">制作</a><a href="#research" data-work-section="research">研究</a><a href="#publications" data-work-section="publications">論文・書籍・特許</a></nav>
 <div id="production" data-work-panel aria-label="制作">${sub('Projects','制作')}<div class="filters" hidden><label>作品を探す<input id="search" type="search" placeholder="作品名・技術・担当で検索" autocomplete="off"></label><label>年<select id="year"><option value="all">すべての年</option>${[...new Set(d.works.map(w=>w.year.slice(0,4)))].map(y=>`<option value="${y}">${y}</option>`).join('')}</select></label><p id="result-count" aria-live="polite">${d.works.length}件</p></div><div class="works-grid">${works}</div><p id="no-results" hidden>該当する作品がありません。検索語や年を変更してください。</p><a class="section-next" href="#research" data-section-link="research">京都大学時代の取り組みへ <span aria-hidden="true">↓</span></a></div>

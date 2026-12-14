@@ -89,6 +89,18 @@ async function checkWorks(touch) {
     await tab.click();
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await tab.getAttribute('aria-current'), 'location', id);
+    if (id !== 'production') {
+      const tabs = await page.locator('.navigation').boundingBox();
+      const bar = await page.locator('.works-navigation').boundingBox();
+      const section = await page.locator('#' + id).boundingBox();
+      assert(Math.abs(tabs.y) < 1 && Math.abs(bar.y - tabs.height) < 1, 'Stacked navigation');
+      assert(section.y >= bar.y + bar.height - 1, 'Works anchor covered by tabs');
+    } else {
+      assert(await page.locator('#search').evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return document.elementFromPoint(rect.x + 8, rect.y + 8) === el;
+      }), 'Search reachable after returning to production');
+    }
   }
   await page.close();
 }
@@ -98,6 +110,8 @@ async function checkSections(width) {
   const page = await visit({viewport: {width, height: 844}, isMobile: touch, hasTouch: touch});
   const click = locator => touch ? locator.tap() : locator.click();
   const works = await page.locator('#works').boundingBox();
+  const tabs = page.locator('.navigation');
+  assert(works.width <= 1280);
   for (const id of ['about','talks','awards','contact','for-ai']) {
     await click(page.locator('[data-section="' + id + '"]'));
     const panel = page.locator('#' + id);
@@ -106,6 +120,14 @@ async function checkSections(width) {
     assert.equal(box.width, works.width, id + ' content width');
     assert.equal(box.y, works.y, id + ' top margin');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (id === 'about') {
+      const profile = await panel.locator('.about-content').boundingBox();
+      const history = await panel.locator('.profile-history').boundingBox();
+      assert(profile.width <= 736 && profile.x === history.x);
+      assert(history.y >= profile.y + profile.height);
+      await page.evaluate(() => scrollTo(0, 440));
+      assert(Math.abs((await tabs.boundingBox()).y) < 1);
+    }
     if (id === 'talks') {
       const first = panel.locator('details').first();
       const summary = first.locator('summary');
@@ -127,6 +149,11 @@ async function checkSections(width) {
   assert.equal(await links.count(), await headings.count());
   await click(links.nth(1));
   assert.equal(new URL(page.url()).hash, '#' + await headings.nth(1).getAttribute('id'));
+  const bar = await tabs.boundingBox();
+  assert(Math.abs(bar.y) < 1);
+  assert((await headings.nth(1).boundingBox()).y >= bar.height - 1);
+  const index = page.locator('.ai-index');
+  if (await index.isVisible()) assert((await index.boundingBox()).y >= bar.height - 1);
   await page.goBack();
   assert.equal(new URL(page.url()).hash, '#for-ai');
   await page.close();
