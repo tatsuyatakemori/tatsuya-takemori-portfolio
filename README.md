@@ -39,7 +39,9 @@ python -m http.server 8767 --bind 127.0.0.1
 
 制作は掲載順を保ち、PCでは4列、スマートフォンでは2列の写真一覧で表示します。写真にポインターを合わせるか、キーボードでフォーカスすると、作品名・時期・担当・解説を表示します。クリック、タップ、Enterまたはスペースで拡大し、写真のクレジットと外部リンクを確認できます。左右キーで絞り込み後の作品を順に移動し、Escで一覧に戻ります。個別のURLは `#work-<id>` です。JavaScript無効時と印刷時は写真と本文を並べて表示します。
 
-共通ヘッダーには氏名・肩書・所属のみを表示します。プロフィール本文はAbout、相談の案内・SNSのDM・会社の受付先はContactにあります。
+共通ヘッダーには氏名・肩書・所属のみを表示します。Worksの写真の列に合わせ、Aboutは本文と略歴、Talks & Mediaは講演・ラジオとテレビ、Contactは相談と制作依頼を左右に並べます。登壇・出演の各行はクリック、タップ、キーボードで説明と出典を開けます。Awardsは分類別に画面幅に応じて4列、2列、1列で表示します。
+
+For AIタブと直接参照用ページは `styles.css` と `for-ai/styles.css` を共有します。目次はMarkdownの第2レベルの見出しから生成し、広い画面では左側に、狭い画面では本文上部の開閉式メニューに表示します。
 
 トップの共有画像は`assets/social/portfolio-01-20261115.png`（1200×630）。採用案01。黒地に「Tatsuya Takemori’s Portfolio」をSegoe UI Lightで左揃え・同じ大きさの2行に配置。日本語・写真・装飾は入れず、名前とサイトの目的を一つのタイトルとして扱います。再生成はWindowsで`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-social-image.ps1`。Segoe UI Lightが必要で、別の場所にある場合は`-EnglishFontPath`で指定できます。画像の再生成は通常のサイトビルドには不要です。
 

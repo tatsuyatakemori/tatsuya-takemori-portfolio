@@ -93,8 +93,49 @@ async function checkWorks(touch) {
   await page.close();
 }
 
+async function checkSections(width) {
+  const touch = width < 600;
+  const page = await visit({viewport: {width, height: 844}, isMobile: touch, hasTouch: touch});
+  const click = locator => touch ? locator.tap() : locator.click();
+  const works = await page.locator('#works').boundingBox();
+  for (const id of ['about','talks','awards','contact','for-ai']) {
+    await click(page.locator('[data-section="' + id + '"]'));
+    const panel = page.locator('#' + id);
+    const box = await panel.boundingBox();
+    assert.equal(box.x, works.x, id + ' left margin');
+    assert.equal(box.width, works.width, id + ' content width');
+    assert.equal(box.y, works.y, id + ' top margin');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (id === 'talks') {
+      const first = panel.locator('details').first();
+      const summary = first.locator('summary');
+      if (touch) await summary.tap();
+      else await summary.press('Enter');
+      assert(await first.locator('.description').isVisible());
+      await click(summary);
+      assert(await first.locator('.description').isHidden());
+    }
+    if (id === 'awards') {
+      const columns = await panel.locator('.award-grid').evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+      assert.equal(columns, width >= 1200 ? 4 : width > 760 ? 2 : 1);
+    }
+  }
+  const toggle = page.locator('.ai-mobile-index summary');
+  if (await toggle.isVisible()) await click(toggle);
+  const links = page.locator('.ai-layout nav[aria-label="詳細プロフィールの目次"]:visible a');
+  const headings = page.locator('.ai-document h3');
+  assert.equal(await links.count(), await headings.count());
+  await click(links.nth(1));
+  assert.equal(new URL(page.url()).hash, '#' + await headings.nth(1).getAttribute('id'));
+  await page.goBack();
+  assert.equal(new URL(page.url()).hash, '#for-ai');
+  await page.close();
+}
+
 try {
   await Promise.all([checkWorks(false), checkWorks(true)]);
+  for (const width of [1440, 951, 390]) await checkSections(width);
+  console.log('PASS: Section alignment, talks, award columns and For AI contents.');
   const direct = await visit({}, '#work-pixorb');
   await direct.locator('#work-dialog').waitFor();
   await direct.keyboard.press('Escape');
