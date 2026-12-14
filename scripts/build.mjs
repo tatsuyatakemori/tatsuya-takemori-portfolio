@@ -45,7 +45,7 @@ const imageCaption = w => {
   const im = images[w.id];
   const credit = w.imageCredit ? (w.imageCreditUrl ? link(w.imageCreditUrl, w.imageCredit, 'photo-credit') : `<span class="photo-credit">${esc(w.imageCredit)}</span>`) : '';
   let source = '';
-  if (im?.source.startsWith('https://') && im.page?.startsWith('https://')) {
+  if (!w.ownPhoto && im?.source.startsWith('https://') && im.page?.startsWith('https://')) {
     const host = new URL(im.page).hostname.replace(/^www\./, '');
     const names = {'abstractengine.com':'Abstract Engine', 'rhizomatiks.com':'Rhizomatiks', 'obake2ai.info':'Yuma Kishi', 'townscape.kotobuki.co.jp':'コトブキ', 'kochipark.jp':'高知城', 'casabrutus.com':'Casa BRUTUS', 'keidai.art':'境内美術館'};
     const label = new URL(im.source).hostname === 'i.ytimg.com' ? '動画サムネイル：YouTube' : `画像出典：${names[host] || host}`;
