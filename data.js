@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
       tags: ["Exhibition", "Attraction", "Mechanism"],
       desc: "ミルクボーイの二人が「M-1グランプリ2019」の決勝で体験した、客席から笑いが押し寄せる瞬間を再現するアトラクション。二人の証言をもとに、目の前で広がる球体の動きに風や光、音を重ねた。大阪と東京の「M-1感情爆発展」で展示。",
       link: "https://x.com/abstractengine/status/2131569730687234068",
-      thumbnail: "assets/thumbnails/milkboy-the-ride.webp",
+      thumbnail: "assets/thumbnails/milkboy-the-ride-angle.webp",
       ownPhoto: true,
       videoUrl: "https://www.youtube.com/watch?v=zpZH0NeLBtc",
     },
