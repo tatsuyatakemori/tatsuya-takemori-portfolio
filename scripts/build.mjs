@@ -29,7 +29,7 @@ const photo = (key, alt, eager = false) => {
 const social = d.profile.links.filter(l => l.primary).map(l => `<a class="social-button" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)} <span aria-hidden="true">↗</span></span><small>${esc(l.handle)}</small></a>`).join('');
 const socialSecondary = d.profile.links.filter(l => !l.primary).map(l => link(l.url, l.label)).join('');
 const profileHistory = `<section class="profile-history" aria-labelledby="profile-history-heading"><h3 id="profile-history-heading">略歴</h3><ol>${d.profile.history.map(item=>`<li><span class="history-period">${esc(item.period)}</span><span>${esc(item.text)}</span></li>`).join('')}</ol></section>`;
-const nav = [['about','About','プロフィール'],['works','Works','制作・研究'],['talks','Talks & Media','登壇・メディア'],['awards','Awards','受賞歴'],['contact','Contact','お問い合わせ'],['for-ai','For AI','AI向け資料']];
+const nav = [['works','Works','制作・研究'],['about','About','プロフィール'],['talks','Talks & Media','登壇・メディア'],['awards','Awards','受賞歴'],['contact','Contact','お問い合わせ'],['for-ai','For AI','AI向け資料']];
 const navLabel = (_id, label) => esc(label);
 const sectionHead = (title, ja, count='') => `<header class="section-head"><h2><span class="heading-ja">${esc(ja)}</span><span class="heading-en" lang="en">${esc(title)}</span></h2>${count ? `<p>${esc(count)}</p>` : ''}</header>`;
 const imageCaption = w => {
@@ -46,7 +46,7 @@ const imageCaption = w => {
 };
 const works = d.works.map((w, i) => `<article class="work" id="work-${w.id}" data-year="${w.year.slice(0,4)}" data-search="${esc([w.title,w.role,w.desc,...w.tags].join(' ').toLowerCase())}">
   <figure><a class="work-image" href="${esc(w.link)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(w.title)}：作品紹介を開く">${photo(w.id, w.title, i === 0)}</a>${imageCaption(w)}</figure>
-  <div class="work-meta"><span>${esc(w.year)}</span><span>${String(i+1).padStart(2,'0')}</span></div>
+  <div class="work-meta">${esc(w.year)}</div>
   <h3>${link(w.link,w.title)}</h3><p class="role"><span>担当</span>${esc(w.role)}</p><p class="description">${esc(w.desc)}</p>
   ${tags(w.tags)}<p class="source">${link(w.link, '作品紹介・クレジット')}${w.videoUrl ? link(w.videoUrl, '作品映像') : ''}<span>${esc(new URL(w.link).hostname.replace(/^www\./,''))}</span></p>
 </article>`).join('\n');
@@ -81,7 +81,20 @@ const html = `<!doctype html>
 <section id="contact" aria-label="お問い合わせ">${sectionHead('Contact','お問い合わせ')}<div class="contact-content"><h3>制作・技術のご相談</h3><p>${esc(d.profile.contact.introduction)}</p><p>${esc(d.profile.contact.scope)}</p><div class="contact-dm"><p>気軽なご相談は、XやInstagramのDMでも受け付けています。</p><div class="contact-social">${d.profile.links.filter(l=>l.primary).map(l=>link(l.url,l.label)).join('')}</div></div><div class="contact-destination"><p>制作のご依頼は、所属するAbstract Engineを通じて承ります。会社の窓口をご利用の場合は、お問い合わせ内容に「竹森宛」とご記入ください。</p>${link(d.profile.contact.url,'会社の窓口に相談する','detail-link')}<p class="contact-note">Abstract Engineの問い合わせフォームが開きます。</p></div></div></section>
 <section id="for-ai" aria-label="For AI・詳細プロフィール"><div class="ai-document-header"><p lang="en">For AI</p><nav aria-label="文書形式"><a href="for-ai/tatsuya-takemori.md">Markdown</a><a href="for-ai/tatsuya-takemori.txt">テキスト</a></nav></div><article class="ai-document">${aiBody}</article></section>
 </main><aside class="follow-panel" aria-label="SNSでフォロー"><div><p class="eyebrow">FOLLOW</p><h2>制作の続きは、SNSで。</h2><p>作品や活動に興味を持ってくださった方へ。</p></div><div class="social">${social}</div></aside><footer><div><p>© 2026 Tatsuya Takemori</p><p class="fine">AIを活用して制作・更新しています。</p></div><div class="footer-links">${socialSecondary}<a href="#top">ページ上部へ ↑</a></div></footer>
-</div></body></html>`;
+</div>
+<aside id="work-preview" role="tooltip" hidden></aside>
+<dialog id="work-dialog" aria-labelledby="detail-title">
+  <div class="work-controls">
+    <div class="work-pager">
+      <button type="button" data-previous aria-label="前の作品">←</button>
+      <span class="work-position" aria-live="polite"></span>
+      <button type="button" data-next aria-label="次の作品">→</button>
+    </div>
+    <button type="button" data-close aria-label="閉じる">×</button>
+  </div>
+  <div class="work-detail"></div>
+</dialog>
+</body></html>`;
 fs.writeFileSync(path.join(root, 'index.html'), html);
 buildResearchPages({root, data:d, images, stylesheet:versionedAsset('styles.css')});
 console.log(`Built index.html: ${d.works.length} works, ${d.researchWorks.length} research projects; all image files present.`);

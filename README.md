@@ -8,7 +8,7 @@ GitHub Pagesで配信する静的サイトです。本文と画像はサイト�
 
 - `data.js`: プロフィール、作品、講演・登壇、メディア出演、研究、論文・解説・博士論文、受賞歴の元データ
 - `styles.css`: レイアウトとスマートフォン表示
-- `app.js`: セクション切替、検索、年別フィルター
+- `app.js`: セクション切替、写真一覧と作品詳細、検索、年別フィルター
 - `scripts/build.mjs`: 元データから `index.html` を生成（For AI本文の変換にはmarkdown-itを使用）
 - `research-details.mjs`: 研究4件の一覧用概要、詳しい解説、関連論文・研究への対応付け
 - `research-references.mjs`: 本文・動画に対応する参考資料、公開本文リンク、日本語の読み方ガイド
@@ -29,11 +29,15 @@ python -m http.server 8767 --bind 127.0.0.1
 
 プレビュー: http://127.0.0.1:8767/
 
+ブラウザ操作の検証には、Playwright と Chromium を用意した環境で `node scripts/verify-gallery.mjs` を実行します。依存を別途用意する場合は `npm install --no-save --package-lock=false playwright` と `npx playwright install chromium` を使えます。通常のビルドと公開ページには不要です。
+
 `index.html` は生成物です。直接編集せず、元データまたは生成スクリプトを修正して再生成してください。GitHub Pagesのプロジェクト配下に置くため、CSS・JavaScript・画像は相対パスです。
 
 ## ナビゲーションと共有画像
 
-トップはAboutです。上位はAbout / Works / Talks & Media / Awards / Contact / For AIの6項目で、Worksでは制作・研究・論文を一続きに掲載し、上部のリンクで各位置へ滑らかに移動します。動きを減らす設定では即時移動します。`#works` は制作、`#research` は研究、`#publications` は論文一覧を開きます。旧`#legacy`・`#pubs`・`#media`および研究詳細からの`#research-<id>`も維持しています。研究と論文の対応付けは既存の`research-references.mjs`を共有し、論文一覧からも研究解説へリンクします。
+トップはWorksです。上位はWorks / About / Talks & Media / Awards / Contact / For AIの6項目で、Worksでは制作・研究・論文を一続きに掲載し、上部のリンクで各位置へ滑らかに移動します。動きを減らす設定では即時移動します。`#works` は制作、`#research` は研究、`#publications` は論文一覧を開きます。旧`#legacy`・`#pubs`・`#media`および研究詳細からの`#research-<id>`も維持しています。研究と論文の対応付けは既存の`research-references.mjs`を共有し、論文一覧からも研究解説へリンクします。
+
+制作は掲載順を保ち、PCでは4列、スマートフォンでは2列の写真一覧で表示します。写真にポインターを合わせるか、キーボードでフォーカスすると、作品名・時期・担当・解説を表示します。クリック、タップ、Enterまたはスペースで拡大し、写真のクレジットと外部リンクを確認できます。左右キーで絞り込み後の作品を順に移動し、Escで一覧に戻ります。個別のURLは `#work-<id>` です。JavaScript無効時と印刷時は写真と本文を並べて表示します。
 
 共通ヘッダーには氏名・肩書・所属のみを表示します。プロフィール本文はAbout、相談の案内・SNSのDM・会社の受付先はContactにあります。
 

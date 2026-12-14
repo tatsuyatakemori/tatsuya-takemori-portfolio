@@ -44,11 +44,21 @@ function selected(s,id,panel='production'){
   assert.deepEqual(s.panels.filter(s=>!s.hidden).map(s=>s.id),panelIds,'Every Works category must remain readable by scrolling');
   assert.deepEqual(s.workNav.filter(a=>a.attrs['aria-current']==='location').map(a=>a.dataset.workSection),[panel]);
 }
-for(const [hash,id,panel] of [['','about'],['#about','about'],['#works','works'],['#work-pixorb','works'],['#research','works','research'],['#legacy','works','research'],['#publications','works','publications'],['#pubs','works','publications'],['#media','talks'],['#talks','talks'],['#awards','awards'],['#contact','contact'],['#for-ai','for-ai'],['#ai-section-12','for-ai'],['#missing','about'],['#main','about'],['#top','about']])selected(fixture(hash),id,panel);
+for(const [hash,id,panel] of [['','works'],['#about','about'],['#works','works'],['#work-pixorb','works'],['#research','works','research'],['#legacy','works','research'],['#publications','works','publications'],['#pubs','works','publications'],['#media','talks'],['#talks','talks'],['#awards','awards'],['#contact','contact'],['#for-ai','for-ai'],['#ai-section-12','for-ai'],['#missing','works'],['#main','works'],['#top','works']])selected(fixture(hash),id,panel);
 for(const id of ['snake','fuhga','mimebot','robotrace']){
   const s=fixture(`#research-${id}`);selected(s,'works','research');assert.equal(s.scrolls.at(-1),`research-${id}`);
 }
+assert(html.includes('<dialog id="work-dialog" aria-labelledby="detail-title">'));
+assert(html.includes('id="work-preview" role="tooltip" hidden'));
+for(const control of ['data-previous','data-next','data-close'])assert(html.includes('button type="button" '+control));
 const s=fixture('');
+assert.equal(s.nav[0].dataset.section,'works');
+assert(s.cards.length>0);
+for (const card of s.cards) {
+  const deep = fixture('#'+card.id);
+  selected(deep,'works');
+  assert.equal(deep.scrolls.at(-1),card.id,'Work links must still scroll when dialogs are unavailable');
+}
 const click=a=>a.click({preventDefault(){}});
 click(s.nav.find(a=>a.dataset.section==='works'));selected(s,'works');
 click(s.workNav.find(a=>a.dataset.workSection==='publications'));selected(s,'works','publications');
@@ -83,7 +93,7 @@ assert(about.includes('プロフィール'));assert(!about.includes('自己紹�
 const contact=html.match(/<section id="contact"[\s\S]*?<\/section>/)[0];
 for(const url of ['https://x.com/rbbtake','https://www.instagram.com/takemori.tatsuya/'])assert(contact.includes(url));
 assert(contact.includes('DMでも受け付けています'));
-console.log('PASS: Profile landing; continuous Works; smooth/reduced-motion anchors; scroll tracking without history changes; legacy links; filters; company and social contact.');
+console.log('PASS: Works landing; continuous Works; smooth/reduced-motion anchors; scroll tracking without history changes; legacy links; filters; company and social contact.');
 
 // For AI uses the existing hash router, including history and direct section links.
 const ai=fixture('#about');

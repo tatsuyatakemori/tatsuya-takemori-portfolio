@@ -1,0 +1,110 @@
+// Optional browser regression checks for the generated local site.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {chromium} = createRequire(import.meta.url)('playwright');
+const home = new URL('../index.html', import.meta.url).href;
+const browser = await chromium.launch();
+const errors = [];
+
+async function visit(options, hash = '') {
+  const page = await browser.newPage({reducedMotion: 'reduce', ...options});
+  page.setDefaultTimeout(3500);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(home + hash);
+  return page;
+}
+
+async function checkWorks(touch) {
+  const viewport = touch ? {width: 390, height: 844} : {width: 1440, height: 900};
+  const page = await visit({viewport, isMobile: touch, hasTouch: touch});
+  const grid = page.locator('.works-grid');
+  const cards = grid.locator('.work');
+  const buttons = grid.locator('button.work-image');
+  const dialog = page.locator('#work-dialog');
+  const preview = page.locator('#work-preview');
+  const titles = await cards.locator('h3 a').evaluateAll(links => links.map(a => a.firstChild.textContent));
+  assert(titles.length > 0);
+  assert.equal(await buttons.count(), titles.length);
+  assert.equal(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), touch ? 2 : 4);
+
+  for (const [i, title] of titles.entries()) {
+    const button = buttons.nth(i);
+    if (touch) {
+      await button.tap();
+    } else {
+      await button.scrollIntoViewIfNeeded();
+      await button.hover();
+      await preview.waitFor();
+      assert.equal(await preview.locator('h3').textContent(), title);
+      const box = await preview.boundingBox();
+      const tile = await button.boundingBox();
+      assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height);
+      assert(box.x >= tile.x + tile.width || box.x + box.width <= tile.x);
+      await button.click();
+    }
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('h2').textContent(), title);
+    assert.equal(await dialog.locator('.description').textContent(), await cards.nth(i).locator('.description').textContent());
+    assert.equal(await dialog.locator('figcaption').count(), await cards.nth(i).locator('figcaption').count());
+    await dialog.locator('img').evaluate(img => img.decode());
+    assert.equal(new URL(page.url()).hash, '#' + await cards.nth(i).getAttribute('id'));
+    if (touch) await page.locator('[data-close]').tap();
+    else await page.keyboard.press('Escape');
+    await dialog.waitFor({state: 'hidden'});
+  }
+  if (!touch) {
+    await page.mouse.move(0, 0);
+    await page.locator('#search').fill('PixOrb');
+    const matches = page.locator('.work:visible');
+    const total = await matches.count();
+    assert(total > 1 && total < titles.length);
+    await page.locator('#year').focus();
+    await page.keyboard.press('Tab');
+    await preview.waitFor();
+    await page.keyboard.press('Enter');
+    await dialog.waitFor();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(new URL(page.url()).hash, '#' + await matches.last().getAttribute('id'));
+    await page.keyboard.press('ArrowRight');
+    assert.equal(new URL(page.url()).hash, '#' + await matches.first().getAttribute('id'));
+    await page.goBack();
+    await dialog.waitFor({state:'hidden'});
+    assert.equal(await matches.count(), total);
+    await page.goForward();
+    await dialog.waitFor();
+    await page.locator('[data-close]').click();
+    await dialog.waitFor({state:'hidden'});
+    await page.locator('#search').fill('');
+    await page.locator('#year').selectOption('2026');
+    assert(await matches.count() > 0);
+    assert(await matches.evaluateAll(items => items.every(item => item.dataset.year === '2026')));
+    await page.goto(home + '#work-pixorb');
+    await dialog.waitFor();
+    assert.match(await dialog.locator('h2').textContent(), /PixOrb/);
+  }
+  await page.locator('#work-dialog').evaluate(dialog => { if (dialog.open) dialog.querySelector('[data-close]').click(); });
+  await dialog.waitFor({state:'hidden'});
+  for (const id of ['research', 'publications', 'production']) {
+    const tab = page.locator('[data-work-section="' + id + '"]');
+    await tab.click();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await tab.getAttribute('aria-current'), 'location', id);
+  }
+  await page.close();
+}
+
+try {
+  await Promise.all([checkWorks(false), checkWorks(true)]);
+  const direct = await visit({}, '#work-pixorb');
+  await direct.locator('#work-dialog').waitFor();
+  await direct.keyboard.press('Escape');
+  await direct.locator('#work-dialog').waitFor({state:'hidden'});
+  assert.equal(new URL(direct.url()).hash, '#works');
+  const plain = await visit({javaScriptEnabled: false});
+  assert.equal(await plain.locator('.work:visible').count(), await plain.locator('.work .description:visible').count());
+  assert(await plain.locator('.work-image').first().isVisible());
+  assert.deepEqual(errors, []);
+  console.log('PASS: All gallery items, hover, touch, keyboard, filters, history, direct links and static fallback.');
+} finally {
+  await browser.close();
+}
