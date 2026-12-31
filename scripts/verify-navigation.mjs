@@ -29,6 +29,8 @@ function fixture(hash, reduceMotion=false){
   const cards=[...html.matchAll(/<article class="work" id="([^"]+)" data-year="([^"]+)" data-search="([^"]+)"/g)].map(m=>Object.assign(node(m[1]),{dataset:{year:m[2],search:m[3]}}));
   const nodes={'.filters':node('filters'),'#search':node('search'),'#year':node('year'),'#main':node('main'),'#result-count':node('count'),'#no-results':node('empty')};
   nodes['.works-navigation']=node('works-navigation');
+  nodes['#reset-search']=node('reset-search');
+  nodes['#search'].focus=()=>{};
   nodes['#year'].value='all';
   const location={hash};
   const document={querySelectorAll(selector){
@@ -73,6 +75,13 @@ s.location.hash='#top';s.handlers.hashchange();selected(s,'contact');
 let prevented=false;s.nav[0].click({ctrlKey:true,preventDefault(){prevented=true}});assert.equal(prevented,false);selected(s,'contact');
 s.nodes['#search'].value='PixOrb';s.nodes['#search'].input();assert(s.cards.some(c=>!c.hidden));assert(s.cards.filter(c=>!c.hidden).every(c=>c.dataset.search.includes('pixorb')));
 s.nodes['#search'].value='no-match-fixture';s.nodes['#search'].input();assert(s.cards.every(c=>c.hidden));assert.equal(s.nodes['#no-results'].hidden,false);
+click(s.nodes['#reset-search']);assert(s.cards.every(c=>!c.hidden));assert.equal(s.nodes['#no-results'].hidden,true);
+for (const [query,id] of [['Ｍ１','milkboy-the-ride'],['ＺＡＺＹ','moving-wings'],['差動機構','anrealage']]) {
+  s.nodes['#search'].value=query;s.nodes['#search'].input();
+  assert(s.cards.some(c=>!c.hidden && c.id==='work-'+id),query);
+}
+s.nodes['#search'].value='';s.nodes['#year'].value='2025';s.nodes['#year'].change();
+assert(s.cards.some(c=>!c.hidden && c.id==='work-shadowup-kochi'));
 s.nodes['#search'].value='';s.nodes['#year'].value='2026';s.nodes['#year'].change();assert(s.cards.filter(c=>!c.hidden).every(c=>c.dataset.year==='2026'));
 const production=html.slice(html.indexOf('<div id="production"'),html.indexOf('<div id="research"'));
 assert(production.includes('class="section-next" href="#research" data-section-link="research"'));

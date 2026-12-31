@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import MarkdownIt from 'markdown-it';
+export const siteUrl='https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/';
 
 // These numbers were already public when headings were numbered by position.
 // Freeze that edition. New headings get IDs independent of their position.
@@ -25,7 +26,7 @@ export function renderForAI(source, {embedded=false, contents}={}) {
   for (const [i,token] of tokens.entries()) {
     if (token.type !== 'heading_open') continue;
     const title=tokens[i+1].content;
-    if (token.tag <= 'h3') parent=title;
+    if (Number(token.tag.slice(1)) <= 3) parent=title;
     const id=prefix+headingId(title,parent);
     if(ids.has(id))throw new Error('Duplicate For AI heading: '+title);
     ids.add(id);
@@ -52,11 +53,13 @@ export function renderForAI(source, {embedded=false, contents}={}) {
   return md.renderer.render(tokens,md.options,{});
 }
 
-export function renderForAIDocument(source, {embedded=false}={}) {
+export function renderForAIDocument(source, {embedded=false,works}={}) {
   const contents=[];
   const body=renderForAI(source,{embedded,contents});
   const dir=embedded?'for-ai/':'';
   const index=`<nav aria-label="詳細プロフィールの目次">${contents.join('')}</nav>`;
+  const escape=new MarkdownIt().utils.escapeHtml;
+  const byWork=works.map(w=>`<a href="#${embedded?'ai-':''}${headingId(w.title)}"><span>${escape(w.year)}</span>${escape(w.title)}</a>`).join('');
   return `<div class="ai-layout">
     <div class="ai-index">
       <p class="column-heading">目次<span lang="en">Contents</span></p>
@@ -64,23 +67,51 @@ export function renderForAIDocument(source, {embedded=false}={}) {
     </div>
     <div class="ai-reading">
       <div class="ai-document-header">
-        <p class="column-heading">詳細プロフィール<span lang="en">For AI</span></p>
-        <nav aria-label="文書形式"><a href="${dir}tatsuya-takemori.md">Markdown</a><a href="${dir}tatsuya-takemori.txt">テキスト</a></nav>
+        <p class="column-heading">${embedded?'<a href="for-ai/" aria-label="詳細プロフィールを単独ページで開く">詳細プロフィール ↗</a>':'詳細プロフィール'}<span lang="en">For AI</span></p>
+        <nav aria-label="文書形式"><a href="${embedded?'':'../'}llms.txt" title="概要と作品索引（llms.txt）">概要</a><a href="${dir}tatsuya-takemori.md" title="全文（Markdown）">Markdown</a><a href="${dir}tatsuya-takemori.txt" title="全文（テキスト）">テキスト</a></nav>
       </div>
-      <details class="ai-mobile-index">
+      <details class="ai-mobile-index" name="ai-contents">
         <summary>目次</summary>
         ${index}
+      </details>
+      <details class="ai-work-index" name="ai-contents">
+        <summary>作品名から担当を探す<span>${works.length}件</span></summary>
+        <nav aria-label="作品別の担当範囲">${byWork}</nav>
       </details>
       <article class="ai-document">${body}</article>
     </div>
   </div>`;
 }
 
-export function buildForAI({root}) {
+// A short, independently readable entry point, generated from the same public records.
+export function overview(data, source) {
+  const {profile,works,researchWorks}=data;
+  const article=siteUrl+'for-ai/';
+  const detail=title=>`[${title}](${article}#${headingId(title)})`;
+  const updated=source.match(/^更新：.+$/m)[0];
+  const shortLinks=['プロフィール','技術領域と開発環境','AIの活用と、制作を続けられる環境','相談や共同制作の接点','略歴','連絡先','論文・書籍・特許','登壇・メディア','受賞・助成'];
+  return [
+    `# ${profile.nameJa.replaceAll(' ','')} / ${profile.nameEn}`,
+    `> ${profile.bioShort}`,
+    `${profile.titleEn} · ${profile.affiliation}`,
+    `京都大学でヘビ型ロボットの動作設計と制御を研究。2021年に${profile.degree}を取得し、2022年から株式会社アブストラクトエンジンに所属。作品ごとの担当は、共同作家、テクニカルディレクション、設計・製作、構想段階の技術協力など。`,
+    updated,
+    '## プロフィールと業績',
+    [`- [ポートフォリオ](${siteUrl})`,
+     `- [詳細プロフィール全文](${article}) / [Markdown](${article}tatsuya-takemori.md) / [テキスト](${article}tatsuya-takemori.txt)`,
+     ...shortLinks.map(title=>'- '+detail(title))].join('\n'),
+    '## 制作と担当範囲',
+    works.map(w=>`- ${w.year} ${detail(w.title)} — ${w.role}`).join('\n'),
+    '## 研究と学生時代の制作',
+    researchWorks.map(w=>`- ${w.period} [${w.title}](${siteUrl}research/${w.id}/) — ${w.role}`).join('\n')
+  ].join('\n\n')+'\n';
+}
+
+export function buildForAI({root,data}) {
   const dir=path.join(root,'for-ai');
   const source=fs.readFileSync(path.join(dir,'tatsuya-takemori.md'),'utf8');
-  const body=renderForAIDocument(source);
-  const base='https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/';
+  const body=renderForAIDocument(source,{works:data.works});
+  const base=siteUrl;
   const mainHash=createHash('sha256').update(fs.readFileSync(path.join(root,'styles.css'))).digest('hex').slice(0,12);
   const styleHash=createHash('sha256').update(fs.readFileSync(path.join(dir,'styles.css'))).digest('hex').slice(0,12);
   const html=`<!doctype html>
@@ -98,5 +129,6 @@ export function buildForAI({root}) {
 `;
   fs.writeFileSync(path.join(dir,'index.html'),html);
   fs.writeFileSync(path.join(dir,'tatsuya-takemori.txt'),source);
+  fs.writeFileSync(path.join(root,'llms.txt'),overview(data,source));
   console.log(`Built For AI: ${source.length} characters, Markdown and text.`);
 }

@@ -1,0 +1,54 @@
+# 竹森達也 / Tatsuya Takemori
+
+> 竹森達也（Tatsuya Takemori）｜Abstract Engine所属。ハードウェアエンジニア、テクニカルディレクター、メディアアーティスト。ロボティクスの研究を背景に、機構・電子回路・ソフトウェアを一体で設計し、展示や公演のための装置をつくる。
+
+Hardware Engineer / Technical Director / Media Artist · Abstract Engine
+
+京都大学でヘビ型ロボットの動作設計と制御を研究。2021年に博士（工学）を取得し、2022年から株式会社アブストラクトエンジンに所属。作品ごとの担当は、共同作家、テクニカルディレクション、設計・製作、構想段階の技術協力など。
+
+更新：2026年12月31日
+
+## プロフィールと業績
+
+- [ポートフォリオ](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/)
+- [詳細プロフィール全文](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/) / [Markdown](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/tatsuya-takemori.md) / [テキスト](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/tatsuya-takemori.txt)
+- [プロフィール](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-2)
+- [技術領域と開発環境](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-22)
+- [AIの活用と、制作を続けられる環境](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-21)
+- [相談や共同制作の接点](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-23)
+- [略歴](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-24)
+- [連絡先](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-25)
+- [論文・書籍・特許](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-145)
+- [登壇・メディア](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-172)
+- [受賞・助成](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-187)
+
+## 制作と担当範囲
+
+- 2026.11–12 [M-1感情爆発展「MILKBOY THE RIDE」](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-0e6bcbccc17b) — テクニカルディレクション / 制作
+- 2026.09–10 [Botanical Intelligence: Moon Edition](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-27) — 共同作家 / テクニカルディレクション / ハードウェアエンジニアリング
+- 2026.09–10 [Rhizomatiks “After Understanding”](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-36) — 装置企画 / Z軸機構設計 / 回路設計 / プロッター制御システム開発 / 彫刻運用
+- 2026.05–06 [Flowing Flowers｜想像が花ひらく、天空回廊](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-40) — 照明ハードウェアエンジニアリング
+- 2026.03 [岸裕真 "平行森林 Parallel Forests"](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-44) — テクニカルディレクション / ハードウェアエンジニア
+- 2026.02–03 [岸裕真 "xoxo-skeleton"](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-48) — テクニカルディレクション / ハードウェアエンジニア
+- 2026.01–02 [市原佐都子『肉の上を粘菌は通った』](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-52) — ハードウェアエンジニアリング（主に構想段階のサポートのみ）
+- 2026.01 [ShadowUp : Choreographed Parallax](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-56) — アーティスト / エンジニア
+- 2025.10–11 [JAPAN MOBILITY SHOW 2025 いすゞ「運ぶ」で描くみんなの未来ショー](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-60) — テクニカルディレクター
+- 2025.07 [PixOrb / NEBULA](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-64) — 立案 / 開発 / 制作
+- 2025.03 [CORO](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-68) — 自律移動制御
+- 2024.12– [シャドウアップ™ シリーズ](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-72) — テクニカルディレクション / 立案・開発
+- 2024.12–2025.01 [シャドウアップ™ 高知城](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-76) — テクニカルディレクション / インスタレーション設計・制作
+- 2024.08–10 [Perfume Disco-Graphy 25年の軌跡と奇跡](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-80) — オブジェ設計 / キャリブレーションシステム
+- 2024.03 [Honda XR Mobility Experience](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-84) — Plan / UNI-ONE linked control program
+- 2024.03 [Laser Ropes -prototype case1-](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-88) — 文化庁クリエイター支援事業 / 個人制作
+- 2024.02 [ANREALAGE パリコレクション 2024A/W](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-92) — 技術協力 / ハードウェアエンジニア
+- 2024.01 [動く翼](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-96) — 特殊衣装 設計・制作・納品
+- 2023.10 [Syn : 身体感覚の新たな地平 by Rhizomatiks × ELEVENPLAY](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-100) — Rhizomatiks × ELEVENPLAY / ハードウェア・装置開発
+- 2023.06 [三田真一展 in-Spire – Breath of life – 呼吸](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-104) — 技術協力 / 装置設計
+- 2022.08 [Nosaj Thing x Daito Manabe light sync device by Rhizomatiks](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-108) — LED Robot Control System Design & Production
+
+## 研究と学生時代の制作
+
+- 2014–2021 [ヘビ型ロボット](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/research/snake/) — 学位研究 / 単独開発
+- 2017–2021 [ロボカップレスキュー](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/research/fuhga/) — チームリーダー / SHINOBI
+- 2014–2016 [Mimebot](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/research/mimebot/) — ロボット開発
+- 2012–2016 [個人ロボコン（ロボトレース・キャチロボなど）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/research/robotrace/) — 個人製作 / チーム開発

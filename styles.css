@@ -160,6 +160,7 @@ button{border:none;padding:0;cursor:pointer;background:none}
 .filters select{width:108px}
 .filters p{order:-1;white-space:nowrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 #no-results{margin:28px 0;line-height:1.8}
+#reset-search{padding:10px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 [data-work-panel],.work,.work-image,.research-work,[data-work-panel] a,.filters input,.filters select{scroll-margin-top:calc(var(--works-bar) + 18px)}
 #production{scroll-margin-top:360px}
 [data-work-panel]+[data-work-panel]{max-width:1120px;margin:64px auto 0;padding-top:38px;border-top:1px solid var(--line)}
@@ -183,7 +184,7 @@ button{border:none;padding:0;cursor:pointer;background:none}
 .tags{display:flex;flex-wrap:wrap;list-style:none;font-size:12px;color:var(--muted);padding:0;margin:0;line-height:1.7}
 .tags li+li:before{content:'·';padding:0 10px}
 .source,.record-links{display:flex;align-items:baseline;flex-wrap:wrap;font-size:13px;gap:6px 16px;margin-top:14px;line-height:1.7}
-.source>span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.source .work-record{color:var(--accent);white-space:nowrap}
 .source a{border-bottom:1px solid #aab0b2;text-decoration:none}
 .source a:hover{border-color:var(--ink)}
 @media screen {

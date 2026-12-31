@@ -75,19 +75,27 @@
   const input = document.querySelector('#search');
   const year = document.querySelector('#year');
   const cards = [...document.querySelectorAll('.work')];
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[-‐‑–−]/g,'');
+  const searchText = cards.map(card => normalize(card.dataset.search));
   function filter() {
-    const query = input.value.trim().toLocaleLowerCase().normalize('NFKC');
+    const query = normalize(input.value.trim());
     const words = query.split(/\s+/).filter(Boolean);
     let count = 0;
-    cards.forEach(card => {
-      card.hidden = !(words.every(w => card.dataset.search.normalize('NFKC').includes(w)) && (year.value === 'all' || card.dataset.year === year.value));
+    cards.forEach((card,i) => {
+      card.hidden = !(words.every(w => searchText[i].includes(w)) && (year.value === 'all' || card.dataset.year.split(' ').includes(year.value)));
       if (!card.hidden) count++;
     });
-    document.querySelector('#result-count').textContent = `${count} / ${cards.length}件`;
+    document.querySelector('#result-count').textContent = words.length || year.value !== 'all' ? `${count} / ${cards.length}件` : `${count}件`;
     document.querySelector('#no-results').hidden = count > 0;
   }
   input.addEventListener('input', filter);
   year.addEventListener('change', filter);
+  document.querySelector('#reset-search').addEventListener('click', () => {
+    input.value = '';
+    year.value = 'all';
+    filter();
+    input.focus();
+  });
   // Keep the complete articles usable for print, no JavaScript and browsers without dialogs.
   function setupGallery() {
     const dialog = document.querySelector('#work-dialog');

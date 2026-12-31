@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const {chromium} = createRequire(import.meta.url)('playwright');
-const home = new URL('../index.html', import.meta.url).href;
+const home = process.env.PORTFOLIO_TEST_URL || new URL('../index.html', import.meta.url).href;
 const browser = await chromium.launch();
 const errors = [];
 
@@ -159,9 +159,49 @@ async function checkSections(width) {
   await page.close();
 }
 
+async function checkRecords(width) {
+  const touch=width<=600;
+  const page=await visit({viewport:{width,height:812},hasTouch:touch,isMobile:touch});
+  const click=locator=>touch?locator.tap():locator.click();
+  const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+  const checkHeading=async (title)=>{
+    const hash=new URL(page.url()).hash;
+    const heading=page.locator(hash);
+    await heading.waitFor();
+    assert.equal(await heading.textContent(),title);
+    const box=await heading.boundingBox();
+    const tabs=await page.locator('.navigation').boundingBox();
+    assert(box.y>=tabs.height-1 && box.y<tabs.height+54,`${title} hidden under tabs at ${width}px, y=${box.y}`);
+    assert(!await overflow());
+  };
+  const dialog=page.locator('#work-dialog');
+  await click(page.locator('.work-image').first());
+  const title=await dialog.locator('h2').textContent();
+  await click(dialog.locator('.work-record'));
+  await dialog.waitFor({state:'hidden'});
+  await checkHeading(title);
+  await page.goBack();
+  await dialog.waitFor();
+  assert.equal(await dialog.locator('h2').textContent(),title);
+  await click(dialog.locator('[data-close]'));
+  await dialog.waitFor({state:'hidden'});
+  await click(page.locator('[data-section="for-ai"]'));
+  await click(page.locator('.ai-work-index summary'));
+  const links=page.locator('.ai-work-index a');
+  assert.equal(await links.count(),await page.locator('.work').count());
+  assert(!await overflow());
+  const last=links.last();
+  const name=await last.evaluate(el=>el.lastChild.textContent);
+  await click(last);
+  await checkHeading(name);
+  await page.close();
+}
+
 try {
   await Promise.all([checkWorks(false), checkWorks(true)]);
   for (const width of [1440, 951, 390]) await checkSections(width);
+  for (const width of [320,375,768,1366]) await checkRecords(width);
+  console.log('PASS: Work dialog to For AI, browser back, and narrow and wide work indexes.');
   console.log('PASS: Section alignment, talks, award columns and For AI contents.');
   const direct = await visit({}, '#work-pixorb');
   await direct.locator('#work-dialog').waitFor();

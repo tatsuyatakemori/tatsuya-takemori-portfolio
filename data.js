@@ -56,6 +56,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "moon-edition",
+      keywords: ["照明", "下北沢", "BI", "植物知性"],
       title: "Botanical Intelligence: Moon Edition",
       year: "2026.09–10",
       role: "共同作家 / テクニカルディレクション / ハードウェアエンジニアリング",
@@ -67,6 +68,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "after-understanding",
+      keywords: ["Rhizomatiks", "彫刻"],
       title: "Rhizomatiks “After Understanding”",
       year: "2026.09–10",
       role: "装置企画 / Z軸機構設計 / 回路設計 / プロッター制御システム開発 / 彫刻運用",
@@ -89,6 +91,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "parallel-forests",
+      keywords: ["Botanical Intelligence", "植物知性", "海の森公園"],
       title: "岸裕真 \"平行森林 Parallel Forests\"",
       year: "2026.03",
       role: "テクニカルディレクション / ハードウェアエンジニア",
@@ -124,6 +127,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "choreographed-parallax",
+      keywords: ["シャドウアップ", "坂本洋一"],
       title: "ShadowUp : Choreographed Parallax",
       year: "2026.01",
       role: "アーティスト / エンジニア",
@@ -146,6 +150,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "pixorb",
+      keywords: ["ピックスオーブ", "Art-Net"],
       title: "PixOrb / NEBULA",
       year: "2025.07",
       role: "立案 / 開発 / 制作",
@@ -167,6 +172,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "shadowup",
+      keywords: ["ShadowUp", "StereoLight"],
       title: "シャドウアップ™ シリーズ",
       year: "2024.12–",
       role: "テクニカルディレクション / 立案・開発",
@@ -177,6 +183,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "shadowup-kochi",
+      keywords: ["ShadowUp", "ステレオライト"],
       title: "シャドウアップ™ 高知城",
       year: "2024.12–2025.01",
       role: "テクニカルディレクション / インスタレーション設計・制作",
@@ -187,6 +194,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "perfume",
+      keywords: ["Rhizomatiks", "レーザー", "乳白球"],
       title: "Perfume Disco-Graphy 25年の軌跡と奇跡",
       year: "2024.08–10",
       role: "オブジェ設計 / キャリブレーションシステム",
@@ -217,6 +225,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "anrealage",
+      keywords: ["アンリアレイジ", "ワイヤー", "差動機構"],
       title: "ANREALAGE パリコレクション 2024A/W",
       year: "2024.02",
       role: "技術協力 / ハードウェアエンジニア",
@@ -228,6 +237,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "moving-wings",
+      keywords: ["ZAZY", "ザジー"],
       title: "動く翼",
       year: "2024.01",
       role: "特殊衣装 設計・制作・納品",
@@ -238,6 +248,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "syn",
+      keywords: ["ワイヤー", "ライゾマティクス"],
       title: "Syn : 身体感覚の新たな地平 by Rhizomatiks × ELEVENPLAY",
       year: "2023.10",
       role: "Rhizomatiks × ELEVENPLAY / ハードウェア・装置開発",

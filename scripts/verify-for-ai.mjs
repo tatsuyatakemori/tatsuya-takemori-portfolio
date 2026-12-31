@@ -11,7 +11,7 @@ const home=read('index.html');
 assert(home.includes('href="#for-ai" data-section="for-ai"'));
 assert(home.includes('<section id="for-ai"'));
 assert(home.includes('href="for-ai/tatsuya-takemori.md"'));
-const {renderForAI,headingId}=await import('./for-ai-page.mjs');
+const {renderForAI,headingId,siteUrl,overview}=await import('./for-ai-page.mjs');
 assert(home.includes('<article class="ai-document">'+renderForAI(source,{embedded:true})+'</article>'));
 assert(html.includes('<article class="ai-document">'+renderForAI(source)+'</article>'));
 assert.equal((home.match(/<h1\b/g)||[]).length,1);
@@ -33,6 +33,25 @@ for(let n=1;n<=189;n++){
 const context={window:{}};
 vm.runInNewContext(read('data.js'),context);
 const d=context.window.PORTFOLIO_DATA;
+const short=read('llms.txt');
+assert.equal(short,overview(d,source));
+assert(short.length < source.length / 5);
+assert(home.includes('href="llms.txt"') && html.includes('href="../llms.txt"'));
+const profile=JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+assert.equal(profile.mainEntity.name,d.profile.nameJa.replaceAll(' ',''));
+assert.equal(profile.mainEntity.worksFor.name,d.profile.affiliation);
+for (const [,url] of short.matchAll(/\]\((https:[^)]+)\)/g)) {
+  assert(url.startsWith(siteUrl),url);
+  const [file,id]=url.slice(siteUrl.length).split('#');
+  const text=read(!file || file.endsWith('/') ? file+'index.html' : file);
+  if(id)assert(text.includes(`id="${id}"`),url);
+}
+for(const work of d.works) {
+  const id=headingId(work.title);
+  assert(short.includes(`[${work.title}](${siteUrl}for-ai/#${id}) — ${work.role}`));
+  assert(home.includes(`class="work-record" href="#ai-${id}"`));
+  assert(html.includes(`<a href="#${id}"><span>${work.year}</span>`));
+}
 const lines=source.replaceAll('\r','').split(/^## /m);
 function checkSection(title,entries,fields){
  const section=lines.find(part=>part.startsWith(title+'\n'));
@@ -45,6 +64,7 @@ function checkSection(title,entries,fields){
    for(const field of fields){
      if(entry[field])assert(block.includes(entry[field]),`For AI: ${entry.title} differs in ${field}`);
    }
+   if(entry.link)assert(block.includes('担当：'+entry.role+'\n')&&block.includes('時期：'+entry.year+'\n'));
    for(const link of entry.relatedLinks||[])assert(block.includes(link.url),`For AI: missing ${link.url}`);
  }
 }

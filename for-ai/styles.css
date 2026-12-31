@@ -5,18 +5,32 @@
 .ai-index a,.ai-mobile-index a{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;outline-offset:-2px}
 .ai-index a:hover,.ai-mobile-index a:hover{text-decoration:underline}
 .ai-mobile-index{display:none}
+.ai-work-index{border-bottom:1px solid var(--line);font-size:13px}
+.ai-work-index summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:45px}
+.ai-work-index summary::-webkit-details-marker{display:none}
+.ai-work-index summary span,.ai-work-index a span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ai-work-index summary:after{content:"";margin:0 4px 0 auto;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+.ai-work-index[open] summary:after{background-size:100% 1px,0 0}
+.ai-work-index nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.ai-work-index a{display:grid;grid-template-columns:7.6em 1fr;gap:6px;align-items:baseline;line-height:1.65;border-top:1px solid var(--line);padding:10px 0;text-decoration:none;overflow-wrap:anywhere}
+.ai-work-index a:hover,.ai-work-index summary:hover{text-decoration:underline}
 .ai-reading{grid-column:span 3;min-width:0}
 .ai-document-header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ink)}
 .ai-document-header .column-heading{border:0}
+.ai-document-header .column-heading a{text-decoration:none}
+.ai-document-header .column-heading a:hover{text-decoration:underline}
 .ai-document-header nav{display:flex;gap:18px;font-size:12px}
 .ai-document-header a{padding:7px 0}
-.ai-document{max-width:52em;padding:18px 0 36px;font-size:15px;line-height:1.93;overflow-wrap:anywhere;line-break:strict}
+.ai-document{max-width:48em;padding:20px 0 36px;font-size:15px;line-height:1.93;overflow-wrap:anywhere;line-break:strict}
 .ai-document [id]{scroll-margin-top:20px;font-weight:500}
 .ai-document .ai-anchor{display:block;height:0}
 .ai-document h1,#for-ai .ai-document h2{font-size:20px;line-height:1.6;margin-bottom:12px}
 .ai-standalone .ai-document h2,#for-ai .ai-document h3{font-size:18px;line-height:1.65;margin:32px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
-.ai-standalone .ai-document h3,#for-ai .ai-document h4{font-size:16px;line-height:1.7;margin:26px 0 10px}
-.ai-standalone .ai-document h4,.ai-document h5,.ai-document h6{font-size:15px;line-height:1.7;margin:22px 0 8px}
+.ai-standalone .ai-document h3,#for-ai .ai-document h4{font-size:17px;line-height:1.65;margin:34px 0 12px;border-top:1px solid var(--line);padding-top:20px;text-wrap:pretty}
+.ai-standalone .ai-document h2+h3,#for-ai .ai-document h3+h4{margin-top:0;padding-top:0;border:0}
+.ai-standalone .ai-document h4,.ai-document h5,.ai-document h6{font-size:14px;line-height:1.7;margin:20px 0 6px;color:var(--muted)}
+.ai-document p:has(br){font-size:14px;line-height:1.8;color:#484f52}
+.ai-document :is(ul,ol){margin-top:6px}
 .ai-document p{margin:0 0 15px}
 .ai-document a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 .ai-document li{margin:.4em 0}
@@ -36,17 +50,23 @@
   .ai-mobile-index summary{cursor:pointer;list-style:none;position:relative;padding:12px 0}
   .ai-mobile-index summary::-webkit-details-marker{display:none}
   .ai-mobile-index a{padding:12px}
+  .ai-work-index nav{grid-template-columns:1fr}
+  .ai-document{margin-inline:auto}
   .ai-document-header nav{gap:12px}
   .ai-document table{font-size:12px}
   .ai-document th,.ai-document td{padding:10px 6px}
   .ai-document th:first-child{width:28%}
 }
-@media(max-width:360px){
+@media(max-width:400px){
   .ai-document-header .column-heading span{display:none}
+}
+@media(max-width:345px){
+  .ai-document-header .column-heading{font-size:13px}
+  .ai-document-header nav{gap:9px}
 }
 @media print{
   .ai-layout{display:block}
-  .ai-index,.ai-mobile-index,.ai-document-header{display:none}
+  .ai-index,.ai-mobile-index,.ai-work-index,.ai-document-header{display:none}
   .ai-document{max-width:none;font-size:10pt}
   .ai-document [id]{break-after:avoid}
 }
