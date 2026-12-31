@@ -3,25 +3,53 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import MarkdownIt from 'markdown-it';
 
+// These numbers were already public when headings were numbered by position.
+// Freeze that edition. New headings get IDs independent of their position.
+const anchors = new Map();
+let number = 0;
+for (const group of JSON.parse(fs.readFileSync(new URL('./for-ai-anchors.json', import.meta.url)))) {
+  anchors.set(group[0], new Map(group.map(title => [title, ++number])));
+}
+export function headingId(title, parent = title) {
+  const legacy = anchors.get(parent)?.get(title);
+  const key = legacy ?? createHash('sha256').update(JSON.stringify([parent, title])).digest('hex').slice(0, 12);
+  return 'section-' + key;
+}
+
 export function renderForAI(source, {embedded=false, contents}={}) {
-  const md=new MarkdownIt({html:false,linkify:true,typographer:false});
-  let n=0;
-  const prefix=embedded?'ai-section-':'section-';
+  const md=new MarkdownIt({html:false,linkify:true,typographer:false,breaks:true});
+  const prefix=embedded?'ai-':'';
+  const tokens=md.parse(source,{});
+  let parent;
+  const ids=new Set();
+  for (const [i,token] of tokens.entries()) {
+    if (token.type !== 'heading_open') continue;
+    const title=tokens[i+1].content;
+    if (token.tag <= 'h3') parent=title;
+    const id=prefix+headingId(title,parent);
+    if(ids.has(id))throw new Error('Duplicate For AI heading: '+title);
+    ids.add(id);
+    token.attrSet('id',id);
+  }
   md.renderer.rules.heading_open=(tokens,index)=>{
     const token=tokens[index];
-    const id=prefix+(++n);
-    token.attrSet('id',id);
+    const id=token.attrGet('id');
+    const title=tokens[index+1].content;
     if(token.tag==='h2' && contents) {
-      contents.push(`<a href="#${id}">${md.utils.escapeHtml(tokens[index+1].content)}</a>`);
+      contents.push(`<a href="#${id}">${md.utils.escapeHtml(title)}</a>`);
     }
+    // A merged subsection still opens the corresponding work.
+    const aliases=token.tag==='h3' ? [...(anchors.get(title)?.values() || [])]
+      .map(n=>prefix+'section-'+n).filter(key=>!ids.has(key))
+      .map(key=>`<span class="ai-anchor" id="${key}"></span>`).join('') : '';
     if(embedded)token.tag='h'+Math.min(6,Number(token.tag.slice(1))+1);
-    return md.renderer.renderToken(tokens,index);
+    return md.renderer.renderToken(tokens,index)+aliases;
   };
   md.renderer.rules.heading_close=(tokens,index)=>{
     if(embedded)tokens[index].tag='h'+Math.min(6,Number(tokens[index].tag.slice(1))+1);
     return md.renderer.renderToken(tokens,index);
   };
-  return md.render(source);
+  return md.renderer.render(tokens,md.options,{});
 }
 
 export function renderForAIDocument(source, {embedded=false}={}) {

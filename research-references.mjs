@@ -11,9 +11,9 @@ export const researchReferences = {
       {"id":"KOVBQ3RJtHQ","title":"公開実演を伝える取材映像","by":"共同通信","note":"本人のブログで紹介された、2017年のヘビ型ロボットの取材映像。京都大学などの共同研究チームによる、配管内の移動を伝えています。","refs":["press-blog"],"section":"trajectory","discoveredAt":"https://tattatatakemori.hatenablog.com/entry/2017/08/30/205042"},
     ],
     papers: [
-      {"id":"gait","url":"https://doi.org/10.1109/TRO.2018.2830346","label":"曲線の組み合わせから、動きを設計する","note":"基本となる動作設計法。配管のフランジ乗り越えと、不整地を進むクローラ状の動きを実機で検証しています。","access":"出版社・書誌情報","links":[{"label":"著者公開版 PDF（電気通信大学）","url":"https://uec.repo.nii.ac.jp/record/9078/files/TRO_2018_edited_finalVer.pdf"}]},
+      {"id":"gait","url":"https://doi.org/10.1109/TRO.2018.2830346","label":"曲線の組み合わせから、動きを設計する","note":"基本となる動作設計法。配管のフランジ乗り越えと、不整地を進むクローラ状の動きを実機で検証しています。","access":"出版社・書誌情報","links":[{"label":"著者公開版（電気通信大学・PDF掲載）","url":"https://uec.repo.nii.ac.jp/records/9078"}]},
       {"id":"ladder","url":"https://doi.org/10.1109/IROS.2018.8594411","label":"はしご登りと、引っかかりにくい外装","note":"動作設計に加え、櫛状の部材で滑らかな外表面をつくる実機構造を扱う国際会議論文です。","access":"出版社・書誌情報"},
-      {"id":"hoop","url":"https://ieeexplore.ieee.org/document/9387411","label":"異なる環境をつなぐ「輪くぐり動作」","note":"壁の穴を抜ける、床下へ入る、はしごへ取り付く。別々の環境の間で、体全体の動きを切り替える手法です。","access":"出版社・書誌情報","links":[{"label":"著者公開版 PDF（電気通信大学）","url":"https://uec.repo.nii.ac.jp/record/10092/files/HoopPassing_ver7.3_20210203_submit.pdf"}]},
+      {"id":"hoop","url":"https://ieeexplore.ieee.org/document/9387411","label":"異なる環境をつなぐ「輪くぐり動作」","note":"壁の穴を抜ける、床下へ入る、はしごへ取り付く。別々の環境の間で、体全体の動きを切り替える手法です。","access":"出版社・書誌情報","links":[{"label":"著者公開版（電気通信大学・PDF掲載）","url":"https://uec.repo.nii.ac.jp/records/10092"}]},
       {"id":"pipes","url":"https://doi.org/10.3389/frobt.2021.629368","readUrl":"https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2021.629368/full","label":"曲がり・分岐など、複雑な配管への展開","note":"共著研究。配管の形に合わせて体の一部を設計し、複数の障害や管の内外の移動を共通の考え方で扱います。公開本文には図と補足動画もあります。","access":"公開本文・補足動画を読む"},
       {"id":"adaptive","url":"https://ieeexplore.ieee.org/document/9834040","label":"断面形状が未知の配管に適応する","note":"巻き付き形状を局所的に変形させ、未知の断面に合わせながら移動する研究。大学時代からの取り組みが、2023年の雑誌掲載へつながっています。","access":"出版社・書誌情報"},
       {"id":"thesis","url":"https://repository.kulib.kyoto-u.ac.jp/handle/2433/266033","label":"博士研究の位置づけを知る","note":"京都大学の学位論文記録。公開されている要旨・審査結果から、学位研究の全体像を確認できます。","access":"学位情報・要旨を読む"},

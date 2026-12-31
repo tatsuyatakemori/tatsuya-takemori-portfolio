@@ -2,25 +2,23 @@
 
 ハードウェアエンジニア / テクニカルディレクター / メディアアーティスト  
 株式会社アブストラクトエンジン所属。博士（工学）。  
-更新：2026年11月16日
+更新：2026年12月31日
 
 ## プロフィール
 
-竹森達也は、ロボティクスを土台に、機構、電子回路、計測、制御を横断して制作する。京都大学ではヘビ型ロボットの動作設計・制御を研究し、レスキューロボットや舞台用ロボットの開発にも取り組んだ。2022年からAbstract Engineに所属し、アート、エンターテインメント、展示、公演、研究開発に携わっている。
+竹森達也（Tatsuya Takemori）は、機構・電子回路・ソフトウェアを一体で考え、作品や装置の総合設計を行う。何を動かし、何を計測し、どこを制御するかを、見せたい動きや体験から決める。自身で作品をつくるほか、アーティストとの共同制作、他の作家の構想を実現するための技術開発、企業との研究開発に携わる。
 
-自身の作品を制作するほか、アーティストとの共同制作、他の作家の構想を実現するための技術開発、企業との研究開発を行う。案件によって、装置の設計・製作を担う場合も、構想段階の相談や試作に関わる場合も、複数の技術要素をまとめて現場へ導入する場合もある。
+京都大学ではヘビ型ロボットの動作設計と制御を研究し、レスキューロボットや舞台用ロボットも開発した。2019年には開発チーム「SHINOBI」のリーダーとしてロボカップ世界大会のレスキュー実機リーグで総合優勝。2021年に京都大学で博士（工学）を取得し、同大学で特定研究員を務めた。2022年4月から株式会社アブストラクトエンジン（Abstract Engine）に所属し、Rhizomatiksの作品制作にも参加している。
 
-ものを実際に動かす技術に加え、光、影、表示、空間配置によって見え方を変える制作にも取り組む。必要な要素を見極め、シンプルな仕掛けで驚きや不思議を生む作品・体験をつくりたいと考えている。完成品の形態やジャンルをあらかじめ限定せず、新しい「発明」に関わることに意欲がある。
+展示や公演の企画段階から、実現方法を調べ、動きや見え方を試作で確かめる。装置の設計・製作、製造会社との調整、会場での設置や運用までを担うことも、初期の技術相談に参加することもある。作品ごとの担当は「制作の記録と担当範囲」に記載している。
 
-企画がまだ具体的な仕様になっていない段階から、テーマの調査、方法の提案、実現可能性の検討、プロトタイピングを行う。実制作では、設計だけでなく、製造に向けた調整、組立、現場での設置・調整、運用や保守の検討まで扱う。仕事の相談はAbstract Engineを窓口とし、最初の声かけはSNSのDMでも受け付けている。
+実物の動きに加え、光や影、表示、空間配置による見え方の変化にも関心がある。シンプルな仕掛けで驚きや不思議を生む体験をつくりたいと考えている。形態やジャンルを問わず、新しい「発明」に取り組むことに意欲がある。
 
 ## 研究・競技・表現が並行していた学生時代
 
-大学に入ってから、趣味としてロボットづくりを始めた。個人で参加するロボコン、研究室での研究、チームで開発・運用するレスキューロボット、ダンスと組み合わせるロボットなど、性質の異なる活動を並行していた。
+大学入学後、趣味でロボットづくりを始めた。個人で参加したロボコンのほか、研究室でのヘビ型ロボットの研究、チームで開発・運用するレスキューロボット、ダンスと組み合わせるロボットの制作に並行して取り組んだ。チームで制作したMimebotではロボット開発を担当した。[2017年の自己紹介](https://tattatatakemori.hatenablog.com/entry/2017/01/24/203652)
 
-2017年の自己紹介には、ヘビ型ロボットの研究、エンターテインメント向けロボット、レスキューロボットの三つが、その時点で取り組んでいる活動として並んでいる。Mimebotでは、別のメンバーが代表を務めるチームでロボット開発を担当していた。研究を終えてから初めて表現の分野に接したわけではなく、学生時代から、研究と共同制作の両方に関わっていた。[当時の自己紹介](https://tattatatakemori.hatenablog.com/entry/2017/01/24/203652)
-
-その後、仕事の中心はアートやエンターテインメントの制作へ移った。論文として新しい手法を示すこと、競技で性能を競うこと、人が見る作品を成立させることでは、取り組みの目的も評価の基準も違う。現在の制作にはそれぞれの経験があるが、個々の仕事で何を優先するかは異なる。
+研究では新しい手法を示し、競技では機体の性能を競い、舞台では観客からどう見えるかを考えた。卒業後はアートやエンターテインメントの制作が仕事の中心になった。
 
 ### ヘビ型ロボットで扱っていた問題
 
@@ -52,9 +50,7 @@
 
 ZAZYの「動く翼」への参加は、制作協力の募集を見て自ら連絡したことから始まった。2022年当時、お笑いへの関心があり、面白いと思っている活動に、自分の制作能力で関わろうとした。翼の機構設計では、演じる人が身につけて使うことや、持ち運び、分解といった条件も扱っている。
 
-この経緯には、依頼された仕様を実現することに加え、好きな文化の中に参加すること自体が制作のきっかけになる様子が表れている。同じ時期には、実験用ロボットを必要としている研究者など、制作する人を探している相手との接点を広げることにも関心を示していた。自分の作品を発表することだけでなく、他の人の活動に加わることも、つくる機会になっていた。
-
-この時期には、興味のある相手や表現へ、自分の技術を持って近づくことも制作のきっかけになっていた。
+同じ時期には、実験用ロボットを必要とする研究者など、つくり手を探している人との接点を広げることにも関心を示していた。
 
 ### 知らない人が、自分のつくったものを使う
 
@@ -76,11 +72,9 @@ ZAZYの「動く翼」への参加は、制作協力の募集を見て自ら連�
 
 ### まだ仕様になっていない相談から
 
-企画が曖昧な段階では、まずテーマに関する技術や事例を調べ、見識を広げる。そのうえで、どのようなアプローチがあり得るかを発散的に提案し、議論と実現可能性の検討を通して絞り込む。必要に応じて試作やシミュレーションを行い、次の判断に使える情報を増やしていく。
+まず、企画のテーマに関連する技術や事例を調べ、複数の実現方法を提案する。参考事例や図を見ながら、どの条件を変えられるか、何を試さないと判断できないかを企画者と話し合う。
 
-調査は、最初に決めた案の裏づけを集めるだけではない。別の方法を見つけること、まだ考えていなかった条件を知ること、実際につくる前に比較できる材料を用意することにも使う。参考事例、図、試行結果を、企画を一緒に考えるための材料にする。
-
-試作も、毎回完成形を小さく再現するとは限らない。見え方を確かめたいのか、加工できるかを知りたいのか、必要な力や速度を測りたいのかによって、つくる範囲が変わる。例えばシェードの検討では、部分的な試作で線の細さや密度、製作上の条件を確認する。その結果を見てから、全体の構成や製作方法を決める進め方がある。
+試作の範囲は、次に何を決めたいかで変わる。例えば照明のシェードなら、一部分をつくって線の細さや密度が光の見え方にどう影響するか、狙った形を加工できるかを確かめる。動きのある装置なら、必要な力や速度だけを測ることもある。
 
 ### 手段を先に決めず、問題を分けて考える
 
@@ -94,11 +88,9 @@ ZAZYの「動く翼」への参加は、制作協力の募集を見て自ら連�
 
 ### 簡単に済ませる部分と、新しく開発する部分
 
-一方で、既存の方法で容易につくれることだけを選んできたわけでもない。移動装置の研究開発では、一般的な全方向移動の構成と、より高い加速度を狙う独立ステアリングの構成を比較し、新しい動きを得るための開発に関心を示していた。研究案として、速度、搭載重量、出力の関係を計算し、目標条件を相手と検討した。
+移動装置の研究開発では、一般的な全方向移動の構成と、より高い加速度を狙う独立ステアリングの構成を比較した。研究案の段階で速度、搭載重量、出力の関係を計算し、目標条件を共同で検討した。
 
-また、動きの制作では、既存の演出制作ツールをそのまま再現することに加え、簡単な指令から機械の性能を引き出す動きのつくり方を検討していた。装置を操作できることと、その装置ならではの動きを扱いやすくすることは、別の課題になる。
-
-すでにある方法でよい部分を簡単に構成し、動きや表現の選択肢が変わる部分には開発を置く、という読み方ができる。どこに時間を使うかは、企画の目的と一緒に決める必要がある。
+演出用の装置では、簡単な指令で機械の性能を引き出せるように、動きのつくり方も検討してきた。既製品を使える部分は簡単に構成し、動きや表現の選択肢を広げる部分に開発の時間を充てる。
 
 ### 実際の動きと、そう見える動き
 
@@ -142,19 +134,13 @@ ShadowUpでは左右の目に届く影を変え、影を立体として見せる
 
 自身の企画として制作するLaser Ropes、共同作家として参加するChoreographed ParallaxやBotanical Intelligence: Moon Edition、テクニカルディレクションやハードウェアエンジニアリングを担う平行森林など、作品への関わり方は異なる。[Laser Ropes](https://macc.bunka.go.jp/4018/)、[Choreographed Parallax](https://abstractengine.com/work/shadwup-choreographed-parallax/)、[Moon Edition](https://abstractengine.com/work/botanical-intelligence-moon-edition/)、[平行森林](https://abstractengine.com/work/parallel-forests/)
 
-素材、造形、加工、映像、演出など、他の専門家の判断が必要になる。自分で実装する部分と、専門家の知識を借りる部分を含め、表現と技術の間で検討する。
-
-共同開発では、何が決まっていて、何が試してから決まるのかを共有することが重要になる。完成仕様を実装する仕事と、試作の結果から仕様も変わる仕事では、途中で必要になる判断が違う。探索する部分、守る条件、判断する時期を共有できると、調査や試作を次の工程につなげやすい。
-
-目的や制約を話し合い、作業を進めながら分かったことを企画側へ返す往復が必要になる。
+共同制作では、素材や加工、映像、演出などの専門家と、動かせない条件、試作で決める部分、判断する時期を共有する。試作から分かったことを企画側へ戻し、表現や仕様を一緒に調整する。
 
 ## AIの活用と、制作を続けられる環境
 
-現在は、AIを使った開発に積極的に取り組んでいる。機構、回路、組み込み、制御を実際に扱ってきた経験をもとに、AIを用いて個々の設計・実装を進めながら、全体を把握し、要素間の調整や統合を行う。
+機構・回路・組み込み・制御の開発にAIを取り入れている。例えば、柱状のLED灯具「glyphline192」では、竹森が回路と支持構造を設計し、ファームウェアの制作にCodexを使った。装置全体が意図した動きをするかは、各部の組み合わせを実機で確かめながら調整する。[glyphline192の制作メモ](https://x.com/rbbtake/status/2110627836365271482)
 
-関心はコードの生成だけではない。日々のタスク管理、プロジェクトマネジメント、調査の蓄積や共有にもAIを活用している。何を調べたのか、どこまで決まったのか、次に何を確認するのかを、人やチームが扱える状態にするための仕組みを試している。
-
-制作体制、マネジメント、チームビルディングにも興味があり、クリエイティブな検討へ時間や注意を向けられる環境をつくりたいと考えている。調査結果を確認する、判断が必要な点を人に戻す、共有先で使える形に整えるといった運用も含めて扱う。
+調査やプロジェクト管理にもAIを使う。調べた資料を出典と一緒に残し、決まったことと次に確認することを整理して、人が判断する必要のある点をチームに戻す。制作に集中できる環境をつくるために、情報共有の方法やチームの組み方にも関心を持っている。
 
 ## 技術領域と開発環境
 
@@ -169,11 +155,9 @@ ShadowUpでは左右の目に届く影を変え、影を立体として見せる
 | 光・表示・知覚を用いた表現 | 球面上の光、立体的な影、移動と表示の組合せ | PixOrb、ShadowUp、Mimebotなど、見え方から構成を考える制作 |
 | 製造・導入・運用 | 製造会社との調整、組立手順、治具、現場調整、保守の検討 | 複数台の製作、常設導入、交換・復旧・撤去を含む実装 |
 
-これらの技術領域を、実際の装置の中で組み合わせて扱ってきた。たとえばセンサーを選ぶときにも、取得できる情報、必要な制御、設置できる空間、通信や電源、交換の方法が関係する。個別の部品だけでなく、要素を組み合わせた状態を検討することが仕事の一部になる。
+センサーを一つ選ぶにも、必要な計測精度や制御の周期、設置スペース、通信、電源、故障時の交換方法が関わる。装置全体の条件を見て、機構・回路・ソフトウェアのどこで解決するかを決める。
 
 ## 相談や共同制作の接点
-
-これまでの活動から、次のような相談との接点がある。
 
 - **実現方法がまだ決まっていない企画。** つくりたい体験やテーマを起点に、事例の調査、方法の比較、試作を行う。最初から機構や回路の仕様が完成している必要はない。
 - **既存の方法の延長では出しにくい動きや見え方。** 装置の構成や動作のつくり方そのものを検討する。探索する部分と、期限や条件を守る部分を分けて進める。
@@ -183,9 +167,7 @@ ShadowUpでは左右の目に届く影を変え、影を立体として見せる
 - **一度動かすだけで終わらない制作。** 複数台の製作、設置、運用、保守、操作や引継ぎまでを含む仕事。
 - **制作に集中するための環境づくり。** AIを使った調査、タスク管理、情報共有など、実際の制作活動とつながる仕組みを試す取り組み。
 
-企画の段階、必要な専門性、試せる期間、設置環境に合わせて関わり方を検討する。研究開発として可能性を探る仕事と、決まった性能を納期までに実現する仕事では、試作の目的や判断の置き方も変わる。
-
-本人は、アウトプットの形態やジャンルを問わず、新しい「発明」に取り組みたいと考えている。研究、競技、舞台、展示、照明、身につける物などの経験はあるが、今後の活動を既存の作品の分類だけに限定してはいない。
+企画の段階や設置環境、試作に使える期間を聞き、必要な専門性と関わり方を検討する。
 
 ## 略歴
 
@@ -203,7 +185,7 @@ ShadowUpでは左右の目に届く影を変え、影を立体として見せる
 
 ## 連絡先
 
-仕事の依頼はAbstract Engine経由で受け付けている。仕様を検討する前のアイデア段階から相談できる。最初の声かけは、X・InstagramのDMでも受け付ける。
+制作の依頼はAbstract Engineの問い合わせフォームに「竹森宛」と明記する。仕様が決まる前の相談や最初の声かけは、X・InstagramのDMでも受け付けている。
 
 - [Abstract Engine](https://abstractengine.com/)
 - [仕事の相談](https://forms.abstractengine.com/projects/?from=ae)
@@ -213,16 +195,31 @@ ShadowUpでは左右の目に届く影を変え、影を立体として見せる
 
 ## 制作の記録と担当範囲
 
+### M-1感情爆発展「MILKBOY THE RIDE」
+
+時期：2026.11–12
+担当：テクニカルディレクション / 制作
+
+ミルクボーイの二人が「M-1グランプリ2019」の決勝で体験した、客席から笑いが押し寄せる瞬間を再現するアトラクション。竹森はテクニカルディレクションと制作を担当した。二人の証言をもとに、目の前で広がる球体の動きに風、光、音を重ねた。
+
+大阪のLUCUAホール（2026年11月21日〜12月6日）と東京のラフォーレミュージアム原宿（12月12日〜26日）で展示した。
+
+#### 公開資料
+
+- [作品紹介・クレジット（Abstract Engine）](https://x.com/abstractengine/status/2131569730687234068)
+- [会場と会期（M-1感情爆発展）](https://exhibition.m-1gp.com/outline)
+- [作品映像](https://www.youtube.com/watch?v=zpZH0NeLBtc)
+
 ### Botanical Intelligence: Moon Edition
 
-時期：2026.09
+時期：2026.09–10
 担当：共同作家 / テクニカルディレクション / ハードウェアエンジニアリング
 
-植物のデータを音と光へと変換する、岸裕真との共作インスタレーション。30台のBIデバイスと192桁の14セグメントLED灯具「gliphline192」を用いた作品で、テクニカルディレクションとハードウェア開発を担当した。ムーンアートナイト下北沢2026で発表。
+岸裕真と竹森達也の共作。海の森公園で発表した《平行森林 Parallel Forests》をもとに、植物の生体データや周囲の環境の変化を音と光へ変換した。ムーンアートナイト下北沢2026（9月18日〜10月4日）で、30台のBIデバイスと柱状の灯具「glyphline192」を組み合わせた。竹森はテクニカルディレクションとハードウェア開発を担当した。
 
 #### 技術・実装
 
-gliphline192は、14セグメントLEDを192桁並べた、約2mの柱状の表示装置。竹森が回路と構造を設計し、Botanical Intelligence: Moon Editionのために4本を制作、会場には3本を設置した。
+glyphline192は、14セグメントLEDを192桁並べた、約2mの柱状の表示装置。竹森が回路と構造を設計し、Botanical Intelligence: Moon Editionのために4本を制作、会場には3本を設置した。
 
 ##### 表現に合わせて表示方式を選ぶ
 
@@ -254,349 +251,226 @@ LEDを縦に並べて文章を表示する構成に、岸裕真から出た、�
 
 基板の製造・実装は外部に依頼し、一部のスルーホール部品は自ら手はんだで取り付けた。部品の位置を揃える治具も3Dプリントで制作している。ファームウェアの制作にはCodexを使用した。
 
-[gliphline192の制作メモ — 竹森達也](https://x.com/rbbtake/status/2110627836365271482)
-
-#### 制作・参加形態
-
-岸裕真と竹森達也の共同作家名義。竹森はテクニカルディレクションとハードウェア開発を担当。
+[glyphline192の制作メモ — 竹森達也](https://x.com/rbbtake/status/2110627836365271482)
 
 #### 公開資料
 
-- https://abstractengine.com/work/botanical-intelligence-moon-edition/
-- https://obake2ai.info/projects/moon-art-night-shimokitazawa-2026/
+- [作品紹介・クレジット（Abstract Engine）](https://abstractengine.com/work/botanical-intelligence-moon-edition/)
+- [展示記録（岸裕真）](https://obake2ai.info/projects/moon-art-night-shimokitazawa-2026/)
 
 ### Rhizomatiks “After Understanding”
 
 時期：2026.09–10
 担当：装置企画 / Z軸機構設計 / 回路設計 / プロッター制御システム開発 / 彫刻運用
 
-ライゾマティクスの個展で、ステンレス円盤にダイヤモンド針で軌跡を刻む極座標プロッターの開発に参加。装置の企画から、針を上下させるZ軸機構と回路の設計、制御システムの開発、彫刻時の運用までを担当した。KOTARO NUKAGA（天王洲）で開催。
+Rhizomatiksの個展で、ステンレス円盤にダイヤモンド針で軌跡を刻む極座標プロッターを開発した。円盤の回転と針の半径方向への移動を組み合わせ、あらかじめ計算した軌跡を描く。式や変換方法を探る工程と、機械で刻む工程を分けた。
 
-#### 技術・実装
-
-プロッターは円盤の回転と針の半径方向への移動で軌跡を描く。竹森はZ軸機構、回路、制御システム、彫刻運用を担当した。作品では、式や変換方法を探索する制作段階と、計算済みの軌跡を機械で描く段階を分けている。
-
-#### 制作・参加形態
-
-Rhizomatiksの作品。竹森は装置企画、Z軸機構、回路、制御システム、彫刻運用を担当。
+竹森は装置の企画に参加し、針を上下させるZ軸機構と電子回路の設計、プロッターの制御システム開発、彫刻時の運用を担当した。会場はKOTARO NUKAGA（天王洲）。
 
 #### 公開資料
 
-- https://rhizomatiks.com/work/after-understanding/
+- [展覧会記録（Rhizomatiks）](https://rhizomatiks.com/work/after-understanding/)
 
 ### Flowing Flowers｜想像が花ひらく、天空回廊
 
 時期：2026.05–06
 担当：照明ハードウェアエンジニアリング
 
-SHIBUYA SKYの屋内展望回廊を、花と雲で構成したインスタレーション。演出に使われる環境演出設備「NEBULA」の照明ハードウェアを担当した。独自開発の球状LED照明「PixOrb」を用いた、展示空間への照明技術の実装事例。
-
-#### 技術・実装
-
-PixOrbを使用する常設設備NEBULAを、花や雲を用いた空間演出に組み込んだ。竹森は照明ハードウェアを担当した。
-
-#### 制作・参加形態
-
-SHIBUYA SKYの空間演出。装飾・照明・音などを組み合わせた制作のうち、竹森は照明ハードウェアを担当。
+SHIBUYA SKYの屋内展望回廊に花と雲を配し、照明や音を組み合わせたインスタレーション。常設設備「NEBULA」に使われている球状LED照明「PixOrb」のハードウェアを竹森が担当した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/flowing-flowers/
+- [作品紹介（Abstract Engine）](https://abstractengine.com/work/flowing-flowers/)
 
 ### 岸裕真 "平行森林 Parallel Forests"
 
 時期：2026.03
 担当：テクニカルディレクション / ハードウェアエンジニア
 
-夜の森で、植物の生体データから音と光を生み出すインスタレーション。全体のシステム設計と、ハードウェア面のテクニカルディレクションを担当した。AI推論用プロセッサー（NPU）を搭載したBIデバイス100台について、サブ基板の開発、筐体設計、量産・設置、デバイス間ネットワークの構築までを行った。
+岸裕真がCCBTのアート・インキュベーションで発表した作品。夜の海の森公園で、植物の生体データをもとに音と光を生み出す。竹森は全体のシステム設計と、ハードウェアのテクニカルディレクションを担当した。
 
-#### 技術・実装
-
-ローカルでLLMを実行するコンピューター基板を選定し、電源・照明・音響用のサブ基板を100台分制作した。筐体の設計、製作、現地設置に加え、全端末を接続して一括で監視・オペレーションするネットワークを構築した。
-
-#### 制作・参加形態
-
-岸裕真による作品。CCBTのアート・インキュベーションとして発表。竹森は全体のシステム設計、ハードウェアのテクニカルディレクション、BIデバイスの開発・設置を担当。
+端末ごとに言語モデルを実行するため、AI推論用プロセッサー（NPU）を搭載したコンピューター基板を選定。電源・照明・音響を担うサブ基板と筐体を設計し、BIデバイス100台を製作・設置した。全端末を一括で監視・操作するためのネットワークも構築した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/parallel-forests/
-- https://obake2ai.info/projects/parallel-forests/
+- [作品紹介（Abstract Engine）](https://abstractengine.com/work/parallel-forests/)
+- [展示記録（岸裕真）](https://obake2ai.info/projects/parallel-forests/)
+- [関連論文の要旨（SIGGRAPH Asia 2026）](https://sa2026.conference-schedule.org/presentation/?id=artp_270&sess=sess202)
 
 ### 岸裕真 "xoxo-skeleton"
 
 時期：2026.02–03
 担当：テクニカルディレクション / ハードウェアエンジニア
 
-AIの制御によって装着者の両手首と首を動かす外骨格デバイス。全体のテクニカルディレクションに加え、肋骨型の什器に並ぶ24枚のセンサー基板と、長尺ロボットアーム3本を開発した。QDDモーターで駆動するアームの機構設計から、制御回路・制御システムの開発までを担当。
+AIで装着者の両手首と首を動かす、岸裕真の外骨格作品。テキスト以外の手段で人とAIが関わる方法を探り、装着してパフォーマンスや作品制作を行う展開も構想した。文化庁メディア芸術クリエイター育成支援事業の支援を受けた。
 
-#### 技術・実装
-
-24枚の環境センサーボードでは計測回路とファームウェアを実装した。長尺アーム3本では、QDDモーターを用いた機構、制御回路、制御システムを設計・製作した。
-
-テキスト以外の方法でAIと関わるための外骨格装置。開発時には、装着してパフォーマンスや作品制作を行う展開も構想した。
-
-#### 制作・参加形態
-
-岸裕真による作品。文化庁メディア芸術クリエイター育成支援事業の支援を受けた。竹森はテクニカルディレクションと、環境センサーボード・長尺アームの開発を担当。
+竹森は全体のテクニカルディレクションに加え、肋骨をかたどった什器に並ぶ環境センサー基板24枚の計測回路とファームウェアを実装。QDDモーターで駆動する長尺ロボットアーム3本の機構、制御回路、制御システムを設計・製作した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/yuma-kishi-xoxo-skeleton/
-- https://creators.j-mediaarts.bunka.go.jp/reports/19185
+- [作品紹介（Abstract Engine）](https://abstractengine.com/work/yuma-kishi-xoxo-skeleton/)
+- [制作過程（文化庁メディア芸術クリエイター育成事業）](https://creators.j-mediaarts.bunka.go.jp/reports/19185)
 
 ### 市原佐都子『肉の上を粘菌は通った』
 
 時期：2026.01–02
-担当：ハードウェアエンジニアリング
+担当：ハードウェアエンジニアリング（主に構想段階のサポートのみ）
 
-人類が滅びた後も、粘菌が合唱曲を生み出し続ける世界を描くインスタレーション。市原佐都子が書き下ろした2つのモノローグを学習したAIと粘菌を軸に、市原と岸裕真が協働して制作した作品で、ハードウェアエンジニアリングを担当（主に構想段階のサポートのみ）。SCARTS×CoSTEPアート＆サイエンスプロジェクトとして、札幌文化芸術交流センター SCARTSで発表した。
-
-#### 技術・実装
-
-竹森の関与は主に構想段階のサポート。
-
-#### 制作・参加形態
-
-市原佐都子と岸裕真の協働作品。SCARTS×CoSTEPアート＆サイエンスプロジェクトとして発表。竹森はハードウェアエンジニアリングとして、主に構想段階のサポートで参加。
+人類が滅びた後も、粘菌が合唱曲を生み出し続ける世界を描くインスタレーション。市原佐都子が書き下ろした二つのモノローグを学習したAIと粘菌を軸に、市原と岸裕真が協働で制作した。SCARTS×CoSTEPアート＆サイエンスプロジェクトとして、札幌文化芸術交流センター SCARTSで発表。
 
 #### 公開資料
 
-- https://obake2ai.info/projects/slime-mold-traversed-the-flesh/
-- 作品映像：https://www.youtube.com/watch?v=m0Mn_5iINV0
+- [作品紹介（岸裕真）](https://obake2ai.info/projects/slime-mold-traversed-the-flesh/)
+- [作品映像](https://www.youtube.com/watch?v=m0Mn_5iINV0)
 
 ### ShadowUp : Choreographed Parallax
 
 時期：2026.01
 担当：アーティスト / エンジニア
 
-ロボットアームに搭載したステレオライトで、影を立体として見せるインスタレーション。左右の目に届く像の違いと、動きによる見え方の変化を組み合わせている。TOKYO PROTOTYPEで発表したShadowUpの作品に、アーティスト・エンジニアとして参加した。
-
-#### 技術・実装
-
-ステレオライトの位置・姿勢をロボットアームで変化させ、両眼の像の違いと、光源の動きによる見え方の変化を組み合わせる。
-
-#### 制作・参加形態
-
-坂本洋一と竹森達也がアーティスト／エンジニアとして参加したShadowUpの作品。
+坂本洋一と竹森達也がアーティスト・エンジニアとして参加したShadowUpの作品。ロボットアームでステレオライトの位置と向きを変え、左右の目に届く像の違いと、光源の動きによる見え方の変化を組み合わせて、影を立体として見せた。TOKYO PROTOTYPEで発表。
 
 #### 公開資料
 
-- https://abstractengine.com/work/shadwup-choreographed-parallax/
+- [作品紹介・クレジット（Abstract Engine）](https://abstractengine.com/work/shadwup-choreographed-parallax/)
 
 ### JAPAN MOBILITY SHOW 2025 いすゞ「運ぶ」で描くみんなの未来ショー
 
 時期：2025.10–11
 担当：テクニカルディレクター
 
-小型モビリティの動きとAR演出を連動させ、未来の物流・モビリティを描くステージショー。JAPAN MOBILITY SHOW 2025のいすゞグループブースで、全方位移動ロボットを用いたこの演出のテクニカルディレクターを務めた。
+いすゞグループのブースで、全方位移動ロボットとARを組み合わせ、未来の物流やモビリティを描いたステージショー。小型モビリティの動きにリアルタイムでARを重ね、会場のモニターに映した。
 
-#### 技術・実装
-
-企画初期に相談を受け、チームの技術を使ったショーを提案した。小型モビリティの動きにリアルタイムのARを重ね、ブースのモニターに提示する構成で、Rhizomatiks×ELEVENPLAY「multiplex」の技術・ノウハウを転用した。
-
-#### 制作・参加形態
-
-JAPAN MOBILITY SHOW 2025のいすゞグループブースのステージショー。竹森は全方位移動ロボットを用いた演出のテクニカルディレクションを担当。
+竹森は企画初期から参加し、Rhizomatiks × ELEVENPLAY《multiplex》で培った技術を応用する演出を提案。全方位移動ロボットを使う演出のテクニカルディレクションを担当した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/japan-mobility-show-2025_isuzu/
-- 作品映像：https://www.youtube.com/watch?v=XMx4CkuAgv4
+- [プロジェクト紹介（Abstract Engine）](https://abstractengine.com/work/japan-mobility-show-2025_isuzu/)
+- [作品映像](https://www.youtube.com/watch?v=XMx4CkuAgv4)
 
 ### PixOrb / NEBULA
 
 時期：2025.07
 担当：立案 / 開発 / 制作
 
-球体の表面にLEDを高密度に配置した、独自の球状灯具「PixOrb」。プロジェクトの立案と、灯具本体のハードウェア開発・制作を担当した。SHIBUYA SKYの常設インスタレーション「NEBULA」に採用され、四季を通じた空間演出に使われている。
+Abstract Engineが開発した球状LED照明。竹森はプロジェクトの立案と灯具本体のハードウェア開発・制作を担当した。コントローラー、シェード、演出を含む共同開発で、SHIBUYA SKYの常設設備「NEBULA」に採用された。
 
 #### 技術・実装
 
-80個のフルカラーLEDを球面上に配置する灯具。公表仕様は灯体径75mm、シェード径100mm。全体の制御方式にはArt-Netを用いる。
+球面に模様や回転を表現するため、直径200mm、100mm、75mmの試作を行い、シェードを通して光がどう見えるかを比較した。最終的な灯体は直径75mmで、フルカラーLEDを80個配置。シェードは直径100mmで、全体の制御にArt-Netを用いる。
 
-開発では、球面上の模様や回転を表現するための解像度を検討し、直径200mm、100mm、75mmの試作を行った。シェードとの組み合わせを検証して80個のLEDを用いる構成とした。
-
-球を80面体で近似する構造には、2017年頃の大型Mimebotの試作経験を用いた。組立マニュアルと治具を整備し、P板.comと連携して生産した。SHIBUYA SKYにはNEBULAとして常設導入された。
-
-#### 制作・参加形態
-
-Abstract Engineが開発した灯具。竹森は立案と灯具ハードウェアの開発・制作を担当。コントローラー、シェード、演出制作を含む共同開発で、量産にはP板.comが参加。
+球を80面体で近似する構造には、2017年頃に大型のMimebotを試作した経験を生かした。組立マニュアルと治具を整備し、P板.comと連携して量産した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/pixorb/
-- https://digitalpr.jp/r/114059
+- [開発記録（Abstract Engine）](https://abstractengine.com/work/pixorb/)
+- [量産・製造支援（P板.com）](https://digitalpr.jp/r/114059)
 
 ### CORO
 
 時期：2025.03
 担当：自律移動制御
 
-人と共生する、移動するファニチャー。株式会社コトブキとの共同プロジェクトで、屋外を自律移動するためのアルゴリズムと制御システムを設計・実装した。家具にロボティクスの移動制御技術を組み込む役割を担った。
-
-#### 技術・実装
-
-屋外で、人やほかの乗り物を避けて動くファニチャー遊具。竹森は自律移動のアルゴリズムと制御システムを設計・実装した。
-
-#### 制作・参加形態
-
-株式会社コトブキとの共同プロジェクト。竹森は自律移動のアルゴリズムと制御システムを担当。
+株式会社コトブキとの共同プロジェクト。屋外で人やほかの乗り物を避けながら移動するファニチャー遊具で、竹森は自律移動のアルゴリズムと制御システムを設計・実装した。
 
 #### 公開資料
 
-- https://townscape.kotobuki.co.jp/news/2025/20250910_002178.html
-- https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650
+- [展示記録（コトブキ）](https://townscape.kotobuki.co.jp/news/2025/20250910_002178.html)
+- [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
 
 ### シャドウアップ™ シリーズ
 
 時期：2024.12–
 担当：テクニカルディレクション / 立案・開発
 
-影や光が空中に浮き上がって見える、アナログ立体映像の体験シリーズ。独自開発のステレオライト®システムを用い、さまざまな形態で作品を展開している。企画立案からコアシステムの研究開発、テクニカルディレクション、各会場への実装までを担当した。
-
-#### 技術・実装
-
-アクティブシャッター式3Dメガネと光源を同期させ、左右の目に異なる影を提示する。竹森は企画、コアシステムの研究開発、テクニカルディレクション、展示装置の設計・制作、現地実装に関わる。
-
-#### 制作・参加形態
-
-Abstract Engineによる立体影の体験シリーズ。竹森は企画、コアシステムの研究開発、テクニカルディレクション、インスタレーション設計・制作に参加。
+Abstract Engineによる、影や光が空中に浮かび上がって見えるアナログ立体映像の体験シリーズ。独自開発のステレオライト®とアクティブシャッター式3Dメガネを同期させ、左右の目に異なる影を見せる。竹森は企画、コアシステムの研究開発、テクニカルディレクション、展示装置の設計・制作、各会場での実装に参加している。
 
 #### 公開資料
 
-- https://abstractengine.com/work/shadowup/
+- [シリーズ紹介（Abstract Engine）](https://abstractengine.com/work/shadowup/)
 
 ### シャドウアップ™ 高知城
 
-時期：2024.12
+時期：2024.12–2025.01
 担当：テクニカルディレクション / インスタレーション設計・制作
 
-影や光を立体として見せるシャドウアップ™を、重要文化財・高知城で大型展開したインスタレーション。企画段階から参加し、全体のテクニカルディレクション、展示装置の設計・開発、現地への設置までを担当した。会期は2024年12月〜2025年1月。
-
-#### 技術・実装
-
-高知城の広場を移動しながら、立体影を使う複数の体験に触れる展示。竹森は企画、全体のテクニカルディレクション、展示装置の設計・開発、現地設置を担当した。
-
-#### 制作・参加形態
-
-ShadowUpシリーズの開催事例。竹森は企画、テクニカルディレクション、展示装置の開発・設置を担当。
+高知城と高知公園を巡り、自分や周囲の人、オブジェの影が立体に見える仕掛けを体験する展示。竹森は企画段階から参加し、全体のテクニカルディレクション、展示装置の設計・開発、現地設置を担当した。会期は2024年12月6日〜2025年1月13日。
 
 #### 公開資料
 
-- https://kochipark.jp/kochijyo/shadowup-kochi/
-- https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650
+- [シャドウアップ高知城 公式サイト](https://kochipark.jp/kochijyo/shadowup-kochi/)
+- [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
 
 ### Perfume Disco-Graphy 25年の軌跡と奇跡
 
 時期：2024.08–10
 担当：オブジェ設計 / キャリブレーションシステム
 
-Perfumeの25年の活動をたどる、TOKYO NODEの展覧会。展示「We are Perfume」の制作に参加し、オブジェの設計とキャリブレーションシステムを担当した。
-
-#### 技術・実装
-
-乳白球で構成されたオブジェを設計し、各球の三次元位置を踏まえてレーザーを照射するためのキャリブレーションシステムを担当した。
-
-#### 制作・参加形態
-
-TOKYO NODEの展覧会内でRhizomatiksが制作に参加した「We are Perfume」を担当。竹森の担当はオブジェ設計とキャリブレーションシステム。
+TOKYO NODEでPerfumeの25年の活動をたどった展覧会。Rhizomatiksが制作に参加した「We are Perfume」で、竹森は乳白球で構成するオブジェを設計した。球ごとの三次元位置に合わせてレーザーを照射するためのキャリブレーションシステムも担当した。
 
 #### 公開資料
 
-- https://rhizomatiks.com/work/perfume-disco-graphy/
+- [展覧会記録（Rhizomatiks）](https://rhizomatiks.com/work/perfume-disco-graphy/)
 
 ### Honda XR Mobility Experience
 
 時期：2024.03
 担当：Plan / UNI-ONE linked control program
 
-XR体験とパーソナルモビリティ「UNI-ONE」の動きを組み合わせた、Hondaの体験展示。企画段階でUNI-ONEならではの仕掛けを考案し、XR体験に同期して機体を動かす連動制御プログラムを開発した。SXSW2024（オースティン）に出展。
+Hondaのパーソナルモビリティ「UNI-ONE」の動きとXRを組み合わせた体験展示。Flowplateauxが企画・制作、Panoramatiksがプロデュースを担い、SXSW 2024（オースティン）に出展した。
 
-#### 技術・実装
-
-足が地面についていない状態や、重心移動による操作と機体のバランス制御が混ざる特性に着目した。これを映像と組み合わせ、風や傾斜による力を感じさせる体験の可能性を検討した。
-
-検討をもとに機体に必要な機能の更新をリクエストし、VRとの連携制御を実装した。
-
-#### 制作・参加形態
-
-HondaのUNI-ONEを用い、Flowplateauxが企画・制作、Panoramatiksがプロデュースした体験展示。竹森は企画検討とUNI-ONE連動制御を担当。
+竹森は、足が地面から離れ、重心移動による操作と機体のバランス制御が重なる点に着目した。映像と組み合わせて風や傾斜による力を感じさせる仕掛けを検討し、機体側に必要な機能の更新を依頼。XR体験に同期して機体を動かす制御プログラムを開発した。
 
 #### 公開資料
 
-- https://abstractengine.com/work/honda-xr-mobility-experience-sxsw2024/
+- [プロジェクト紹介（Abstract Engine）](https://abstractengine.com/work/honda-xr-mobility-experience-sxsw2024/)
 
 ### Laser Ropes -prototype case1-
 
 時期：2024.03
 担当：文化庁クリエイター支援事業 / 個人制作
 
-レーザー光を「ロープ」のように扱い、空間に張り渡した光線の形状をリアルタイムに変える表現装置。文化庁メディア芸術クリエイター育成支援事業の採択を受け、個人でプロトタイプを制作した。企画から機構設計、制御まで、全工程を担当。
-
-#### 技術・実装
-
-光の線分に動きを与える表現手法のプロトタイプ。竹森が企画、機構設計、制御を担当した。文化庁の採択は2023年度、プロトタイプ映像の紹介は2024年3月。
-
-#### 制作・参加形態
-
-作品制作は竹森。サウンドはIn the blue shirt。
+空間に張り渡したレーザー光線をロープのように扱い、リアルタイムに形を変える表現装置。2023年度の文化庁メディア芸術クリエイター育成支援事業に採択され、竹森が企画・機構設計・制御を手がけた。2024年3月にプロトタイプ映像を紹介。サウンドはIn the blue shirt。
 
 #### 公開資料
 
-- https://www.youtube.com/watch?v=uud-kyyP0G8
-- https://creators.j-mediaarts.bunka.go.jp/project/laser-ropes
-- https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650
-- https://macc.bunka.go.jp/4018/
+- [プロトタイプ映像](https://www.youtube.com/watch?v=uud-kyyP0G8)
+- [採択プロジェクト（文化庁）](https://creators.j-mediaarts.bunka.go.jp/project/laser-ropes)
+- [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
+- [成果発表（メディア芸術カレントコンテンツ）](https://macc.bunka.go.jp/4018/)
 
 ### ANREALAGE パリコレクション 2024A/W
 
 時期：2024.02
 担当：技術協力 / ハードウェアエンジニア
 
-ANREALAGEのパリコレクション2024 A/Wに、ハードウェアエンジニアとして技術協力。オブジェクトを浮遊させる演出のための機構を設計・制作した。
-
-#### 技術・実装
-
-「オブジェクトを浮遊させたい」というお題に対し、無限回転と上下動を行う機構を開発した。二つのブレードの回転と角度差を利用する差動機構で、8本のワイヤーの上下動と連続した回転を実現した。
-
-#### 制作・参加形態
-
-ANREALAGEの2024–25秋冬コレクション「OBJECT」に、浮遊機構の設計・制作で技術協力。
+ANREALAGEの2024–25年秋冬コレクション「OBJECT」に技術協力。オブジェクトを浮遊させる演出のため、竹森は上下動と連続回転を組み合わせる機構を設計・制作した。二つのブレードの回転と角度差を利用する差動機構で、8本のワイヤーを上下させながら回転できる。
 
 #### 公開資料
 
-- https://casabrutus.com/categories/fashion/397659
-- https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650
+- [コレクション紹介（Casa BRUTUS）](https://casabrutus.com/categories/fashion/397659)
+- [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
 
 ### 動く翼
 
 時期：2024.01
 担当：特殊衣装 設計・制作・納品
 
-リモコンで羽ばたきやさまざまなポーズを操作できる、可動式の翼衣装。持ち運びや着脱のしやすさを考慮し、軽量・コンパクトな機構を設計した。特殊衣装としての設計・制作から納品までを担当。
+ZAZYが身につけ、リモコンでポーズを変えられる翼の衣装。竹森は機構の設計・製作から納品までを担当した。羽の仕上げを含む共同制作。
 
-#### 技術・実装
-
-羽ばたき、前で閉じる動作、相手の肩に翼を回す動作などに対応する。先端に上下する関節を設けた。
-
-利用者自身による管理を想定し、各所をほぼ工具なしで分解でき、一人で持ち運んで運用できる構成にした。
-
-#### 制作・参加形態
-
-ZAZYが使用する可動式の特殊衣装。竹森は機構の設計・製作から納品までを担当。羽の仕上げを含む共同制作。
+翼の先端に上下する関節を設け、羽ばたく、体の前で閉じる、相手の肩に翼を回すといった動きに対応した。着脱しやすく、使う人が一人で持ち運んで管理できるよう、軽量でコンパクトにまとめ、ほぼ工具なしで分解できる構造にした。
 
 #### 公開資料
 
-- https://twitter.com/i/status/1832051795243532409
-- https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650
+- [動作映像（X）](https://twitter.com/i/status/1832051795243532409)
+- [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
 
 ### Syn : 身体感覚の新たな地平 by Rhizomatiks × ELEVENPLAY
 
 時期：2023.10
 担当：Rhizomatiks × ELEVENPLAY / ハードウェア・装置開発
 
-RhizomatiksとELEVENPLAYによる、身体と機械が協奏する没入型パフォーマンス。作品のためのハードウェア・装置開発として、立体的な影を生み出す「ステレオライト」と「波紋制御システム」の2つを担当した。
+RhizomatiksとELEVENPLAYによる、身体と機械が協奏する没入型パフォーマンス。竹森は立体的な影を生み出すステレオライトと波紋制御システムの開発を担当した。
 
 #### 技術・実装
 
@@ -608,52 +482,32 @@ AR用データを解析し、波を起こす軌道と変形パターンを生成
 
 試作装置を振付に合わせて動かした動画を共有し、ボリュメトリック撮影時の演出検討につないだ。大学時代のワイヤ駆動マニピュレーター研究の経験を使い、会場への設置と38日間の継続稼働に対応した。
 
-#### 制作・参加形態
-
-RhizomatiksとELEVENPLAYの共同制作。竹森の装置担当はステレオライトと波紋制御システム。
-
 #### 公開資料
 
-- https://rhizomatiks.com/work/syn-by-rhizomatiks-elevenplay/
-- https://rhizomatiks.com/work/behind-the-scene-syn/
+- [作品紹介（Rhizomatiks）](https://rhizomatiks.com/work/syn-by-rhizomatiks-elevenplay/)
+- [制作の舞台裏（Rhizomatiks）](https://rhizomatiks.com/work/behind-the-scene-syn/)
 
 ### 三田真一展 in-Spire – Breath of life – 呼吸
 
 時期：2023.06
 担当：技術協力 / 装置設計
 
-スタイリスト三田真一の個展で、作品「音象限儀」に技術協力。木工芸・製缶・Rhizomatiks・NFによる制作の中で、フィルムを動かすからくりを開発し、作品に実装した。
-
-#### 技術・実装
-
-作品「音象限儀」でフィルムを動かすからくりを開発・実装した。
-
-#### 制作・参加形態
-
-三田真一の個展で、工芸・Rhizomatiks・NFが参加する作品「音象限儀」に技術協力。竹森はフィルムを動かすからくりを担当。
+スタイリスト三田真一の個展で、木工芸・製缶・Rhizomatiks・NFによる作品「音象限儀」に技術協力。竹森はフィルムを動かすからくりを開発し、作品に組み込んだ。
 
 #### 公開資料
 
-- https://keidai.art/lookback/971
+- [展覧会記録（境内美術館）](https://keidai.art/lookback/971)
 
 ### Nosaj Thing x Daito Manabe light sync device by Rhizomatiks
 
 時期：2022.08
 担当：LED Robot Control System Design & Production
 
-LEDディスプレイを搭載したロボット群を用いる、ライゾマティクスのインスタレーション。ロボット群の自律移動を担う制御システムを設計・制作した。norm Art & Design Festival 2022で初披露。
-
-#### 技術・実装
-
-公式紹介では約50個の照明デバイスと3台のLEDロボットを用いた構成が記録されている。竹森の担当はLEDロボットの制御システム。
-
-#### 制作・参加形態
-
-Rhizomatiksによるインスタレーション。竹森はLEDロボット群の自律移動制御を担当。
+約50個の照明デバイスと3台のLEDロボットを用いたRhizomatiksのインスタレーション。竹森はLEDディスプレイを搭載したロボット群の自律移動を担う制御システムを設計・制作した。norm Art & Design Festival 2022で初披露。
 
 #### 公開資料
 
-- https://rhizomatiks.com/work/light-sync-device_w-osaka/
+- [作品紹介（Rhizomatiks）](https://rhizomatiks.com/work/light-sync-device_w-osaka/)
 
 ## 研究と学生時代の制作
 
@@ -701,10 +555,10 @@ Rhizomatiksによるインスタレーション。竹森はLEDロボット群の
 #### 関連資料・論文
 
 - [曲線の組み合わせから、動きを設計する](https://doi.org/10.1109/TRO.2018.2830346) — 基本となる動作設計法。配管のフランジ乗り越えと、不整地を進むクローラ状の動きを実機で検証しています。
-  - [著者公開版 PDF（電気通信大学）](https://uec.repo.nii.ac.jp/record/9078/files/TRO_2018_edited_finalVer.pdf)
+  - [著者公開版（電気通信大学・PDF掲載）](https://uec.repo.nii.ac.jp/records/9078)
 - [はしご登りと、引っかかりにくい外装](https://doi.org/10.1109/IROS.2018.8594411) — 動作設計に加え、櫛状の部材で滑らかな外表面をつくる実機構造を扱う国際会議論文です。
 - [異なる環境をつなぐ「輪くぐり動作」](https://ieeexplore.ieee.org/document/9387411) — 壁の穴を抜ける、床下へ入る、はしごへ取り付く。別々の環境の間で、体全体の動きを切り替える手法です。
-  - [著者公開版 PDF（電気通信大学）](https://uec.repo.nii.ac.jp/record/10092/files/HoopPassing_ver7.3_20210203_submit.pdf)
+  - [著者公開版（電気通信大学・PDF掲載）](https://uec.repo.nii.ac.jp/records/10092)
 - [曲がり・分岐など、複雑な配管への展開](https://doi.org/10.3389/frobt.2021.629368) — 共著研究。配管の形に合わせて体の一部を設計し、複数の障害や管の内外の移動を共通の考え方で扱います。公開本文には図と補足動画もあります。
 - [断面形状が未知の配管に適応する](https://ieeexplore.ieee.org/document/9834040) — 巻き付き形状を局所的に変形させ、未知の断面に合わせながら移動する研究。大学時代からの取り組みが、2023年の雑誌掲載へつながっています。
 - [博士研究の位置づけを知る](https://repository.kulib.kyoto-u.ac.jp/handle/2433/266033) — 京都大学の学位論文記録。公開されている要旨・審査結果から、学位研究の全体像を確認できます。
@@ -916,15 +770,14 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 
 ## 論文・書籍・特許
 
-掲載区分と著者・発明者を保持しています。特許の「出願公開」は登録・成立を意味しません。
+特許は、出願公開と登録特許を区別して記載している。
 
 ### Gait Recovery for a Snake Robot With Multiple Failed Joints
 
 区分: 学術雑誌
 年: 2024
 著者: Belal A. Elsayed, Tatsuya Takemori, Fumitoshi Matsuno
-掲載: IEEE/ASME Transactions on Mechatronics vol.29, no.4, pp.2625–2636
-
+掲載: IEEE/ASME Transactions on Mechatronics, vol.29, no.4, pp.2625–2636
 
 [書誌・公開資料](https://doi.org/10.1109/TMECH.2023.3334481)
 
@@ -933,8 +786,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2023
 著者: Takuro Takanashi, Mizuki Nakajima, Tatsuya Takemori, Motoyasu Tanaka
-掲載: IEEE Access vol.11, pp.44150–44166
-
+掲載: IEEE Access, vol.11, pp.44150–44166
 
 [書誌・公開資料](https://doi.org/10.1109/ACCESS.2023.3272751)
 
@@ -943,8 +795,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2023
 著者: Tatsuya Takemori, Motoyasu Tanaka, Fumitoshi Matsuno
-掲載: IEEE Transactions on Robotics vol.39, no.1, pp.437–451
-
+掲載: IEEE Transactions on Robotics, vol.39, no.1, pp.437–451
 
 [書誌・公開資料](https://ieeexplore.ieee.org/document/9834040)
 
@@ -953,8 +804,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2022
 著者: T. Takanashi, M. Nakajima, T. Takemori, M. Tanaka
-掲載: IEEE Robotics and Automation Letters vol.7, no.4, pp.10542–10549
-
+掲載: IEEE Robotics and Automation Letters, vol.7, no.4, pp.10542–10549
 
 [書誌・公開資料](https://ieeexplore.ieee.org/document/9844258)
 
@@ -963,18 +813,16 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2022
 著者: Belal A. Elsayed, Tatsuya Takemori, Fumitoshi Matsuno
-掲載: Artificial Life and Robotics vol.27, no.2, pp.341–354
+掲載: Artificial Life and Robotics, vol.27, no.2, pp.341–354
 
-
-[書誌・公開資料](https://doi.org/10.1007/s10015-022-00742-1)
+[書誌・公開資料](https://doi.org/10.1007/s10015-022-00742-1) / [訂正通知（2023）](https://doi.org/10.1007/s10015-022-00850-y)
 
 ### Mobile Manipulation Using a Snake Robot in a Helical Gait
 
 区分: 学術雑誌
 年: 2022
 著者: B. A. Elsayed, T. Takemori, M. Tanaka, F. Matsuno
-掲載: IEEE/ASME Transactions on Mechatronics vol.27, no.5, pp.2600–2611
-
+掲載: IEEE/ASME Transactions on Mechatronics, vol.27, no.5, pp.2600–2611
 
 [書誌・公開資料](https://doi.org/10.1109/TMECH.2021.3114168)
 
@@ -983,8 +831,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2021
 著者: M. Inazawa, T. Takemori, M. Tanaka, F. Matsuno
-掲載: Frontiers in Robotics and AI vol.8, article 629368
-
+掲載: Frontiers in Robotics and AI, vol.8, article 629368
 
 [書誌・公開資料](https://doi.org/10.3389/frobt.2021.629368)
 
@@ -993,8 +840,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2021
 著者: Tatsuya Takemori, Motoyasu Tanaka, Fumitoshi Matsuno
-掲載: IEEE Transactions on Robotics vol.37, no.5, pp.1696–1711
-
+掲載: IEEE Transactions on Robotics, vol.37, no.5, pp.1696–1711
 
 [書誌・公開資料](https://ieeexplore.ieee.org/document/9387411)
 
@@ -1003,8 +849,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2020
 著者: T. Takemori, M. Miyake, T. Hirai, et al.
-掲載: Advanced Robotics vol.34, no.2, pp.119–131
-
+掲載: Advanced Robotics, vol.34, no.2, pp.119–131
 
 [書誌・公開資料](https://doi.org/10.1080/01691864.2019.1697751)
 
@@ -1013,8 +858,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2018
 著者: Tatsuya Takemori, Motoyasu Tanaka, Fumitoshi Matsuno
-掲載: IEEE Transactions on Robotics vol.34, no.5, pp.1384–1391
-
+掲載: IEEE Transactions on Robotics, vol.34, no.5, pp.1384–1391
 
 [書誌・公開資料](https://doi.org/10.1109/TRO.2018.2830346)
 
@@ -1023,8 +867,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2017
 著者: S. Tsuchida, T. Takemori, T. Terada, M. Tsukamoto
-掲載: International Journal of Pervasive Computing and Communications vol.13, no.1, pp.92–111
-
+掲載: International Journal of Pervasive Computing and Communications, vol.13, no.1, pp.92–111
 
 [書誌・公開資料](https://doi.org/10.1108/IJPCC-01-2017-0006)
 
@@ -1033,8 +876,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 学術雑誌
 年: 2016
 著者: 土田修平, 竹森達也, 寺田努, 塚本昌彦
-掲載: 情報処理学会論文誌 vol.57, no.12, pp.2531–2541
-
+掲載: 情報処理学会論文誌, vol.57, no.12, pp.2531–2541
 
 [書誌・公開資料](https://da.lib.kobe-u.ac.jp/da/kernel/90005143/)
 
@@ -1043,8 +885,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 解説
 年: 2017
 著者: 松野文俊, 亀川哲志, 竹森達也, 田中基康, 多田隈建二郎, 鈴木陽介, 坂東宜昭, 糸山克寿, 奥乃博, 藤原始史
-掲載: 日本ロボット学会誌 vol.35, no.10, pp.720–726
-
+掲載: 日本ロボット学会誌, vol.35, no.10, pp.720–726
 
 [書誌・公開資料](https://doi.org/10.7210/jrsj.35.720)
 
@@ -1054,7 +895,6 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 年: 2019
 著者: F. Matsuno, T. Kamegawa, W. Qi, T. Takemori, M. Tanaka, M. Nakajima et al.
 
-
 [書誌・公開資料](https://link.springer.com/book/10.1007/978-3-030-05321-5)
 
 ### ロボット制御学ハンドブック 第16章5節「連続体モデルと制御」
@@ -1062,58 +902,64 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 書籍
 年: 2017
 著者: 有泉亮, 竹森達也
-掲載: 近代科学社 
+掲載: 近代科学社, ISBN 9784764904736
 
+[出版社の書誌情報](https://www.kindaikagaku.co.jp/book_list/detail/9784764904736/)
 
-この一覧には外部資料URLの記載なし。
+### Botanical Intelligence: Infrastructure as Stance in a Distributed Forest of Small Machine Minds
+
+区分: 国際会議
+年: 2026
+著者: Yuma Kishi, Tatsuya Takemori, Ryosuke Nakajima, Kosaku Namikawa
+掲載: Proceedings of the SIGGRAPH Asia 2026 Art Papers, pp.1–4
+DOI: 10.1145/3829215.3843694
+
+東京の森に約100台の装置を配置した《Botanical Intelligence》を扱う共著論文。各端末が植物のデータをもとに言葉を生成し、隣の端末がその続きを書く。小型の端末が分散して動く仕組みと、作品の表現との関係を論じた。
+
+[ACM Digital Library](https://dl.acm.org/doi/10.1145/3829215.3843694) / [学会プログラム・要旨](https://sa2026.conference-schedule.org/presentation/?id=artp_270&sess=sess202)
 
 ### Development of FUHGA2, FUHGA3 and YAGURA for Inspection and Rescue activity and evaluation in World Robot Summit 2020
 
 区分: 国際会議
 年: 2022
-著者: T. Takemori et al.
-掲載: AROB 27th'22 
+著者: Tatsuya Takemori, Xixun Wang, Ryosuke Koike, Yuto Fukao, Tsubasa Kitada, Ryohei Morita, Takumi Yamada, Yushi Okuda, Ryohei Michikawa, Shota Tanaka, Yuki Morimoto, Fumitoshi Matsuno
+掲載: AROB 27th'22, OS2-4
 
-
-この一覧には外部資料URLの記載なし。
+[学会予稿集（PDF）](https://isarob.org/symposium/programs/arob27/Abstracts.pdf#page=130)
 
 ### Autonomous Navigation of Mobile Manipulator FUHGA3 and Evaluation in RoboCupRescue 2021
 
 区分: 国際会議
 年: 2022
-著者: X. Wang, T. Takemori et al.
-掲載: AROB 27th'22 
+著者: Xixun Wang, Tatsuya Takemori, Yuto Fukao, Ryohei Michikawa, Tsubasa Kitada, Ryosuke Koike, Shota Tanaka, Takumi Yamada, Takashi Tomiyama, Yuki Morimoto, Yushi Okuda, Takumi Shibuya, Fumitoshi Matsuno
+掲載: AROB 27th'22, OS6-2
 
-
-この一覧には外部資料URLの記載なし。
+[学会予稿集（PDF）](https://isarob.org/symposium/programs/arob27/Abstracts.pdf#page=44)
 
 ### Snake Robot Locomotion with Locked-Joint and Free-Joint Failures
 
 区分: 国際会議
 年: 2021
 著者: Belal Elsayed, Tatsuya Takemori, Fumitoshi Matsuno
-掲載: SWARM 2021 (DARS-SWARM2021) 
+掲載: SWARM 2021 (DARS-SWARM2021)
 
-
-[書誌・公開資料](https://easychair.org/smart-program/DARS-SWARM2021/)
+[書誌・公開資料](https://easychair.org/smart-program/DARS-SWARM2021/) / [Best Student Paper Award](https://www21.swarm-systems.org/awards)
 
 ### Motion Design for a Snake Robot Negotiating Complicated Pipe Structures of a Constant Diameter
 
 区分: 国際会議
 年: 2020
 著者: M. Inazawa, T. Takemori, M. Tanaka, F. Matsuno
-掲載: ICRA 2020 
+掲載: ICRA 2020, pp.8073–8079
 
-
-この一覧には外部資料URLの記載なし。
+[書誌・公開資料](https://doi.org/10.1109/ICRA40945.2020.9197224)
 
 ### Ladder Climbing with a Snake Robot
 
 区分: 国際会議
 年: 2018
 著者: T. Takemori, M. Tanaka, F. Matsuno
-掲載: IROS 2018, Madrid 
-
+掲載: IROS 2018, Madrid
 
 [書誌・公開資料](https://doi.org/10.1109/IROS.2018.8594411)
 
@@ -1122,18 +968,16 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 国際会議
 年: 2017
 著者: T. Takemori, M. Tanaka, F. Matsuno
-掲載: SWARM 2017, Kyoto 
+掲載: SWARM 2017, Kyoto, MoP1c
 
-
-この一覧には外部資料URLの記載なし。
+[研究室の業績一覧](https://www.oit.ac.jp/personal/matsunolab/papers/international_conference_papers.html)
 
 ### Mimebot: Sphere-shaped Mobile Robot Imitating Rotational Movement
 
 区分: 国際会議
 年: 2016
 著者: S. Tsuchida, T. Takemori, T. Terada, M. Tsukamoto
-掲載: MoMM 2016, Singapore 
-
+掲載: MoMM 2016, Singapore
 
 [書誌・公開資料](https://doi.org/10.1145/3007120.3007128)
 
@@ -1142,19 +986,19 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 区分: 国際会議
 年: 2016
 著者: T. Takemori, M. Tanaka, F. Matsuno
-掲載: IEEE SSRR 2016, Lausanne 
+掲載: IEEE SSRR 2016, Lausanne, pp.189–194
 
-
-この一覧には外部資料URLの記載なし。
+[書誌・公開資料](https://doi.org/10.1109/SSRR.2016.7784297)
 
 ### Motion Design and Control of a Snake Robot in Complex Environments Based on a Continuous Curve Model
 
 区分: 学位論文
 年: 2021
 著者: Tatsuya Takemori / 竹森達也
-掲載: 京都大学 博士（工学） 
+掲載: 京都大学 博士（工学）
 
 複雑環境におけるヘビ型ロボットの連続曲線モデルを用いた動作設計と制御。学位授与：2021年9月24日。リポジトリで要約を公開。
+
 [書誌・公開資料](https://repository.kulib.kyoto-u.ac.jp/handle/2433/266033)
 
 ### 立体映像処理システム、立体映像制御装置及び照明装置
@@ -1166,8 +1010,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 状態: 出願公開
 番号: 特開2026-114184
 
-
-[書誌・公開資料](https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202603010391558933)
+[書誌・公開資料](https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202603010391558933) / [関連作品（ShadowUp）](https://shadowup.com/)
 
 ### 関節機構および多関節機構
 
@@ -1177,7 +1020,6 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 出願人: 三菱電機株式会社
 状態: 登録特許
 番号: 特許第7023174号
-
 
 [書誌・公開資料](https://patents.google.com/patent/JP7023174B2/ja)
 
@@ -1190,7 +1032,7 @@ JITENやOmnimOの個人製作と、キャチロボ「取れ太」のチーム製
 
 ロボティクス研究の経験を、アート・エンターテインメントの作品制作へつなぐ実践を紹介した。小森雅晴教授の招待を受け、京都大学の機械系の学部生・大学院生に向けて講演。
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks
+[登壇・メディア一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks)
 
 ### モノづくりの実装とディレクション
 
@@ -1226,7 +1068,7 @@ Interop Tokyo 2025 / Internet x Media Summit / 幕張メッセ
 
 ロボティクス技術をメディアアートやエンターテインメントに応用する実践について講演。ライブ・エンターテインメントをテーマとする研究会で、研究から制作現場までの取り組みを紹介した。
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks
+[登壇・メディア一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks)
 
 ### テクノロジーの最先端から、アートやエンタメ分野へ
 
@@ -1289,7 +1131,7 @@ MBS 毎日放送
 
 京都大学のヘビ型ロボットの動きと、災害現場への応用を紹介する特集に協力した。研究担当者として取材に対応し、ロボットの動作を実演した。
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks
+[登壇・メディア一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks)
 
 ### す・またん！＆ZIP！「目指せ世界一！京大レスキューロボの挑戦に密着」
 
@@ -1298,7 +1140,7 @@ MBS 毎日放送
 
 RoboCup2017名古屋世界大会で、開発チームSHINOBIの挑戦を予選から追った密着特集。レスキューロボット「FUHGA」の開発と操縦を担うメンバーとして、競技に取り組む姿が紹介された。
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks
+[登壇・メディア一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks)
 
 ### レスキューロボット「FUHGA」の研究紹介
 
@@ -1307,11 +1149,11 @@ NHK京都放送局・夕方のニュース
 
 京都大学のチームSHINOBIと、レスキューロボット「FUHGA」の機構・動きを紹介するニュース取材。開発に携わる研究者として、インタビューに応じた。
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks
+[登壇・メディア一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#talks)
 
 ## 受賞・助成
 
-サイト掲載の記録を保持しています。共同・チームの受賞を個人単独の成果として扱わないため、記載された区分・共同者・大会名を併記しています。
+ロボカップとWorld Robot Summitの成績は、開発チームとしての受賞。
 
 - 2021 / 学会賞: IEEE RAS JJC Student Author Award / IROS2021
 - 2021 / 学会賞: International Young Authors Award / 計測自動制御学会 IROS2021
@@ -1345,12 +1187,10 @@ NHK京都放送局・夕方のニュース
 - 2018–2020: JSPS科研費 特別研究員奨励費（DC1）「全身に触覚を持つヘビ型ロボットによる複雑環境上での自律移動と作業の制御」 / 竹森達也
 - 2015: JST 大学発新産業創出プログラム(START) 技術シーズ選抜育成プロジェクト〔ロボティクス分野〕 / 土田修平, 友近圭汰, 竹森達也
 
-出典: https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#awards
+[受賞歴一覧](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/#awards)
 
 ## 関連リンク
 
 - [ポートフォリオ](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/)
 - [Abstract Engine](https://abstractengine.com/)
 - [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
-
-作品・研究ごとの公開資料は各節に記載。共同制作の担当範囲、発表時期、論文の著者、特許の発明者・出願人は、それぞれの記録に沿って区別している。

@@ -12,6 +12,7 @@
 .ai-document-header a{padding:7px 0}
 .ai-document{max-width:52em;padding:18px 0 36px;font-size:15px;line-height:1.93;overflow-wrap:anywhere;line-break:strict}
 .ai-document [id]{scroll-margin-top:20px;font-weight:500}
+.ai-document .ai-anchor{display:block;height:0}
 .ai-document h1,#for-ai .ai-document h2{font-size:20px;line-height:1.6;margin-bottom:12px}
 .ai-standalone .ai-document h2,#for-ai .ai-document h3{font-size:18px;line-height:1.65;margin:32px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
 .ai-standalone .ai-document h3,#for-ai .ai-document h4{font-size:16px;line-height:1.7;margin:26px 0 10px}
