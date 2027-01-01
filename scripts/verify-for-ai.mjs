@@ -26,6 +26,13 @@ assert(html.includes('<table>')&&html.includes('<p>'));
 assert(!html.includes('\uFFFD'));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
+for(const [page,prefix] of [[html,''],[home,'ai-']]){
+ const topics=page.match(/<nav aria-label="制作の進め方">(.+?)<\/nav>/)[1];
+ for(const n of [13,20,21])assert(topics.includes(`href="#${prefix}section-${n}"`));
+ for(const [n,label] of [[21,'開発にAIを取り入れる理由'],[27,'灯具の設計と試作の記録'],[21,'作品内のAIと制作に使ったAI']]){
+   assert(page.includes(`href="#${prefix}section-${n}">${label}</a>`));
+ }
+}
 // The first published document used these IDs in both standalone and tab URLs.
 for(let n=1;n<=189;n++){
  assert(ids.includes('section-'+n) && home.includes(`id="ai-section-${n}"`),`Missing legacy heading ${n}`);

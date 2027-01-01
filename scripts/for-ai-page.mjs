@@ -3,6 +3,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import MarkdownIt from 'markdown-it';
 export const siteUrl='https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/';
+const articleUrl=siteUrl+'for-ai/';
+const designTopic='手段を先に決めず、問題を分けて考える';
+const aiTopic='AIの活用と、制作を続けられる環境';
 
 // These numbers were already public when headings were numbered by position.
 // Freeze that edition. New headings get IDs independent of their position.
@@ -21,6 +24,15 @@ export function renderForAI(source, {embedded=false, contents}={}) {
   const md=new MarkdownIt({html:false,linkify:true,typographer:false,breaks:true});
   const prefix=embedded?'ai-':'';
   const tokens=md.parse(source,{});
+  // Use complete URLs in plain text, but stay in the current document in HTML.
+  md.renderer.rules.link_open=(tokens,index,options,env,renderer)=>{
+    const link=tokens[index];
+    const href=link.attrGet('href');
+    if(href.startsWith(articleUrl+'#section-')) {
+      link.attrSet('href','#'+prefix+href.slice(articleUrl.length+1));
+    }
+    return renderer.renderToken(tokens,index,options);
+  };
   let parent;
   const ids=new Set();
   for (const [i,token] of tokens.entries()) {
@@ -59,6 +71,8 @@ export function renderForAIDocument(source, {embedded=false,works}={}) {
   const dir=embedded?'for-ai/':'';
   const index=`<nav aria-label="詳細プロフィールの目次">${contents.join('')}</nav>`;
   const escape=new MarkdownIt().utils.escapeHtml;
+  const topics=[[designTopic,'設計の考え方'],['共同制作での関わり方','共同制作'],[aiTopic,'AIの使い方']];
+  const topicLinks=topics.map(([title,label])=>`<a class="detail-link" href="#${embedded?'ai-':''}${headingId(title)}">${label}</a>`).join('　');
   const byWork=works.map(w=>`<a href="#${embedded?'ai-':''}${headingId(w.title)}"><span>${escape(w.year)}</span>${escape(w.title)}</a>`).join('');
   return `<div class="ai-layout">
     <div class="ai-index">
@@ -78,6 +92,7 @@ export function renderForAIDocument(source, {embedded=false,works}={}) {
         <summary>作品名から担当を探す<span>${works.length}件</span></summary>
         <nav aria-label="作品別の担当範囲">${byWork}</nav>
       </details>
+      <nav aria-label="制作の進め方">${topicLinks}</nav>
       <article class="ai-document">${body}</article>
     </div>
   </div>`;
