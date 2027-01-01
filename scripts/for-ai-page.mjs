@@ -5,7 +5,15 @@ import MarkdownIt from 'markdown-it';
 export const siteUrl='https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/';
 const articleUrl=siteUrl+'for-ai/';
 const designTopic='手段を先に決めず、問題を分けて考える';
-const aiTopic='AIの活用と、制作を続けられる環境';
+const experienceTopic='試作の経験を次の仕事に生かす';
+const consultationTopic='相談できること';
+
+// Keep both numbered and title-derived links working after editorial changes.
+const originalTitles=new Map([
+  [experienceTopic,'AIの活用と、制作を続けられる環境'],
+  [consultationTopic,'相談や共同制作の接点'],
+  ['目的別に資料を読む','この資料の索引で試したこと']
+]);
 
 // These numbers were already public when headings were numbered by position.
 // Freeze that edition. New headings get IDs independent of their position.
@@ -15,6 +23,8 @@ for (const group of JSON.parse(fs.readFileSync(new URL('./for-ai-anchors.json', 
   anchors.set(group[0], new Map(group.map(title => [title, ++number])));
 }
 export function headingId(title, parent = title) {
+  parent=originalTitles.get(parent)??parent;
+  title=originalTitles.get(title)??title;
   const legacy = anchors.get(parent)?.get(title);
   const key = legacy ?? createHash('sha256').update(JSON.stringify([parent, title])).digest('hex').slice(0, 12);
   return 'section-' + key;
@@ -73,7 +83,7 @@ export function renderForAIDocument(source, {embedded=false,works}={}) {
   const dir=embedded?'for-ai/':'';
   const index=`<nav aria-label="詳細プロフィールの目次">${contents.join('')}</nav>`;
   const escape=new MarkdownIt().utils.escapeHtml;
-  const topics=[[designTopic,'設計の考え方'],['共同制作での関わり方','共同制作'],[aiTopic,'AIの使い方']];
+  const topics=[[designTopic,'設計の考え方'],['共同制作での関わり方','共同制作'],[consultationTopic,'仕事の相談']];
   const topicLinks=topics.map(([title,label])=>`<a class="detail-link" href="#${embedded?'ai-':''}${headingId(title)}">${label}</a>`).join('　');
   const byWork=works.map(w=>`<a href="#${embedded?'ai-':''}${headingId(w.title)}"><span>${escape(w.year)}</span>${escape(w.title)}</a>`).join('');
   return `<div class="ai-layout">
@@ -119,7 +129,7 @@ export function excerpts(data,source) {
   const author=data.profile.nameJa.replaceAll(' ','')+' / '+data.profile.nameEn;
   const updated=source.match(/^更新：.+$/m)[0];
   const files=new Map();
-  const topics=[[designTopic,3],['共同制作での関わり方',2],[aiTopic,2]];
+  const topics=[[experienceTopic,2],[designTopic,3],['共同制作での関わり方',2],[consultationTopic,2]];
   files.set('design.md',[
     `# ${author} — 設計と制作の進め方`,updated,
     ...topics.map(([title,level])=>`## ${title}\n\n${section(title,level)}`),
@@ -142,19 +152,23 @@ export function overview(data, source) {
   const article=articleUrl;
   const detail=title=>`[${title}](${article}#${headingId(title)})`;
   const updated=source.match(/^更新：.+$/m)[0];
-  const shortLinks=['プロフィール','技術領域と開発環境',aiTopic,'相談や共同制作の接点','略歴','連絡先','論文・書籍・特許','登壇・メディア','受賞・助成'];
+  const shortLinks=['プロフィール','技術領域と開発環境','略歴','論文・書籍・特許','登壇・メディア','受賞・助成'];
   return [
     `# ${profile.nameJa.replaceAll(' ','')} / ${profile.nameEn}`,
     `> ${profile.bioShort}`,
     `${profile.titleEn} · ${profile.affiliation}`,
     `京都大学でヘビ型ロボットの動作設計と制御を研究。2021年に${profile.degree}を取得し、2022年から株式会社アブストラクトエンジンに所属。作品ごとの担当は、共同作家、テクニカルディレクション、設計・製作、構想段階の技術協力など。`,
     updated,
+    '## 仕事の相談と制作例',
+    [`- ${detail(consultationTopic)}: 竹森達也は、掲載した作品とは異なる分野の仕事も歓迎している。企画段階の技術相談から、装置の設計・製作、現場での運用まで相談できる。`,
+     `- [設計と制作の進め方（抜粋）](${article}design.md): ロボットの研究から舞台や常設展示まで、機構・回路・ソフトウェアを横断して設計してきた。新しい道具はまず自分の制作で試す。いまは調査や実装をAIと進め、企画から試作まで自ら手がけられる仕事の幅も広がっている。`,
+     `- ${detail(experienceTopic)}: 舞台用ロボットMimebotの試作経験を球状照明PixOrbの設計に生かした。灯具「glyphline192」では回路設計にKiCad、機構設計にInventor、ファームウェアの制作にCodexを使った。`,
+     `- ${detail('連絡先')}`].join('\n'),
     '## プロフィールと業績',
     [`- [ポートフォリオ](${siteUrl})`,
      `- [詳細プロフィール全文](${article})`,
      `- [全文（Markdown）](${article}tatsuya-takemori.md)`,
      `- [全文（テキスト）](${article}tatsuya-takemori.txt)`,
-     `- [設計と制作の進め方（抜粋）](${article}design.md): 機構・電子回路・ソフトウェアを一体で考え、自分で試せることを増やすためにAIも使う。灯具「glyphline192」では竹森が回路と支持構造を設計し、ファームウェアの制作にCodexを使った。`,
      ...shortLinks.map(title=>'- '+detail(title))].join('\n'),
     '## 制作と担当範囲',
     works.map(w=>`- [${w.title}](${article}${workPath(w)}): ${w.year} ${w.role}`).join('\n'),

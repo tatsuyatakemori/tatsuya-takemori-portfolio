@@ -41,7 +41,7 @@ LEDを縦に並べて文章を表示する構成に、岸裕真から出た、�
 
 基板の製造・実装は外部に依頼し、一部のスルーホール部品は自ら手はんだで取り付けた。部品の位置を揃える治具も3Dプリントで制作している。ファームウェアの制作にはCodexを使用した。
 
-[glyphline192の制作メモ — 竹森達也](https://x.com/rbbtake/status/2110627836365271482) ・ [作品内のAIと制作に使ったAI](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-21)
+[glyphline192の制作メモ — 竹森達也](https://x.com/rbbtake/status/2110627836365271482) ・ [光の文字をつくるまで](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-2e9d339daf2f)
 
 ## 公開資料
 

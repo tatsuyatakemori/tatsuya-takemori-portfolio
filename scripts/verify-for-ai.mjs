@@ -28,10 +28,12 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
 for(const [page,prefix] of [[html,''],[home,'ai-']]){
  const topics=page.match(/<nav aria-label="制作の進め方">(.+?)<\/nav>/)[1];
- for(const n of [13,20,21])assert(topics.includes(`href="#${prefix}section-${n}"`));
- for(const [n,label] of [[21,'開発にAIを取り入れる理由'],[27,'灯具の設計と試作の記録'],[21,'作品内のAIと制作に使ったAI']]){
+ for(const n of [13,20,23])assert(topics.includes(`href="#${prefix}section-${n}"`));
+ assert(topics.includes(`href="#${prefix}section-23">仕事の相談</a>`));
+ for(const [n,label] of [[21,'試作の経験を次の仕事に生かす'],[27,'灯具の設計と試作の記録'],['2e9d339daf2f','光の文字をつくるまで'],[23,'相談できること'],[25,'仕事の相談・連絡先']]){
    assert(page.includes(`href="#${prefix}section-${n}">${label}</a>`));
  }
+ assert(page.includes(`id="${prefix}section-54c4149846c7">目的別に資料を読む`));
 }
 // The first published document used these IDs in both standalone and tab URLs.
 for(let n=1;n<=189;n++){
@@ -67,8 +69,12 @@ for(const [name,body] of downloads){
   for(const [,id] of body.matchAll(/\/for-ai\/#(section-[\da-f]+)/g))assert(ids.includes(id),id);
 }
 const design=read('for-ai/design.md');
-for(const text of ['手段を先に決めず','共同制作での関わり方','植物知性','回路と支持構造','Codex','調査やプロジェクト管理'])assert(design.includes(text),text);
-for(const term of ['自分で試せる','glyphline192','Codex'])assert(short.includes(term),term);
+for(const text of ['手段を先に決めず','共同制作での関わり方','植物知性','回路と支持構造','調査やプロジェクト管理','仕事の相談・連絡先'])assert(design.includes(text),text);
+for(const doc of [short,design]){
+  for(const term of ['相談できること','歓迎している','Mimebot','PixOrb','glyphline192','Codex'])assert(doc.includes(term),term);
+  assert(!/AIの使い方|AIを取り入れる|AIの活用と、|この資料の索引で試したこと/.test(doc));
+}
+assert(short.indexOf('#section-23)')<short.indexOf('## 制作と担当範囲'));
 for(const work of d.works) {
   const id=headingId(work.title);
   const file=`for-ai/works/${work.id}.md`, record=read(file);

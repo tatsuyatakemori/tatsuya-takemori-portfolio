@@ -8,19 +8,22 @@ Hardware Engineer / Technical Director / Media Artist · Abstract Engine
 
 更新：2027年1月1日
 
+## 仕事の相談と制作例
+
+- [相談できること](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-23): 竹森達也は、掲載した作品とは異なる分野の仕事も歓迎している。企画段階の技術相談から、装置の設計・製作、現場での運用まで相談できる。
+- [設計と制作の進め方（抜粋）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/design.md): ロボットの研究から舞台や常設展示まで、機構・回路・ソフトウェアを横断して設計してきた。新しい道具はまず自分の制作で試す。いまは調査や実装をAIと進め、企画から試作まで自ら手がけられる仕事の幅も広がっている。
+- [試作の経験を次の仕事に生かす](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-21): 舞台用ロボットMimebotの試作経験を球状照明PixOrbの設計に生かした。灯具「glyphline192」では回路設計にKiCad、機構設計にInventor、ファームウェアの制作にCodexを使った。
+- [連絡先](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-25)
+
 ## プロフィールと業績
 
 - [ポートフォリオ](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/)
 - [詳細プロフィール全文](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/)
 - [全文（Markdown）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/tatsuya-takemori.md)
 - [全文（テキスト）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/tatsuya-takemori.txt)
-- [設計と制作の進め方（抜粋）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/design.md): 機構・電子回路・ソフトウェアを一体で考え、自分で試せることを増やすためにAIも使う。灯具「glyphline192」では竹森が回路と支持構造を設計し、ファームウェアの制作にCodexを使った。
 - [プロフィール](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-2)
 - [技術領域と開発環境](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-22)
-- [AIの活用と、制作を続けられる環境](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-21)
-- [相談や共同制作の接点](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-23)
 - [略歴](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-24)
-- [連絡先](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-25)
 - [論文・書籍・特許](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-145)
 - [登壇・メディア](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-172)
 - [受賞・助成](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/#section-187)
