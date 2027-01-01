@@ -31,6 +31,8 @@ export function renderForAI(source, {embedded=false, contents}={}) {
     if(href.startsWith(articleUrl+'#section-')) {
       link.attrSet('href','#'+prefix+href.slice(articleUrl.length+1));
     }
+    if(href===siteUrl+'llms.txt')link.attrSet('href',embedded?'llms.txt':'../llms.txt');
+    if(href===articleUrl+'design.md')link.attrSet('href',embedded?'for-ai/design.md':'design.md');
     return renderer.renderToken(tokens,index,options);
   };
   let parent;
@@ -98,13 +100,49 @@ export function renderForAIDocument(source, {embedded=false,works}={}) {
   </div>`;
 }
 
+// A fragment in a URL cannot request just one section of the long document.
+// Extract each record from the same Markdown as the tab, including its sources.
+const workPath=work=>'works/'+work.id+'.md';
+export function excerpts(data,source) {
+  const lines=source.replaceAll('\r','').split('\n');
+  const tokens=new MarkdownIt().parse(source,{});
+  const headings=[];
+  for(const [i,t] of tokens.entries()){
+    if(t.type==='heading_open')headings.push({level:Number(t.tag[1]),title:tokens[i+1].content,line:t.map[0]});
+  }
+  function section(title,level) {
+    const start=headings.find(h=>h.level===level&&h.title===title);
+    if(!start)throw new Error('Missing For AI section: '+title);
+    const end=headings.find(h=>h.line>start.line&&h.level<=level);
+    return lines.slice(start.line+1,end?.line).join('\n').trim();
+  }
+  const author=data.profile.nameJa.replaceAll(' ','')+' / '+data.profile.nameEn;
+  const updated=source.match(/^更新：.+$/m)[0];
+  const files=new Map();
+  const topics=[[designTopic,3],['共同制作での関わり方',2],[aiTopic,2]];
+  files.set('design.md',[
+    `# ${author} — 設計と制作の進め方`,updated,
+    ...topics.map(([title,level])=>`## ${title}\n\n${section(title,level)}`),
+    `[詳細プロフィールと制作記録](${articleUrl})`
+  ].join('\n\n')+'\n');
+  for(const work of data.works){
+    if(!/^[a-z0-9-]+$/.test(work.id)||files.has(workPath(work)))throw new Error('Invalid work ID: '+work.id);
+    const body=section(work.title,3).replace(/^##(##+ )/gm,'$1');
+    files.set(workPath(work),[
+      `# ${work.title}`,`${author} — 制作記録`,body,
+      `[詳細プロフィールの該当箇所](${articleUrl}#${headingId(work.title)}) ・ [作品索引](${siteUrl}llms.txt)`
+    ].join('\n\n')+'\n');
+  }
+  return files;
+}
+
 // A short, independently readable entry point, generated from the same public records.
 export function overview(data, source) {
   const {profile,works,researchWorks}=data;
-  const article=siteUrl+'for-ai/';
+  const article=articleUrl;
   const detail=title=>`[${title}](${article}#${headingId(title)})`;
   const updated=source.match(/^更新：.+$/m)[0];
-  const shortLinks=['プロフィール','技術領域と開発環境','AIの活用と、制作を続けられる環境','相談や共同制作の接点','略歴','連絡先','論文・書籍・特許','登壇・メディア','受賞・助成'];
+  const shortLinks=['プロフィール','技術領域と開発環境',aiTopic,'相談や共同制作の接点','略歴','連絡先','論文・書籍・特許','登壇・メディア','受賞・助成'];
   return [
     `# ${profile.nameJa.replaceAll(' ','')} / ${profile.nameEn}`,
     `> ${profile.bioShort}`,
@@ -113,12 +151,15 @@ export function overview(data, source) {
     updated,
     '## プロフィールと業績',
     [`- [ポートフォリオ](${siteUrl})`,
-     `- [詳細プロフィール全文](${article}) / [Markdown](${article}tatsuya-takemori.md) / [テキスト](${article}tatsuya-takemori.txt)`,
+     `- [詳細プロフィール全文](${article})`,
+     `- [全文（Markdown）](${article}tatsuya-takemori.md)`,
+     `- [全文（テキスト）](${article}tatsuya-takemori.txt)`,
+     `- [設計と制作の進め方（抜粋）](${article}design.md): 機構・電子回路・ソフトウェアを一体で考え、自分で試せることを増やすためにAIも使う。灯具「glyphline192」では竹森が回路と支持構造を設計し、ファームウェアの制作にCodexを使った。`,
      ...shortLinks.map(title=>'- '+detail(title))].join('\n'),
     '## 制作と担当範囲',
-    works.map(w=>`- ${w.year} ${detail(w.title)} — ${w.role}`).join('\n'),
+    works.map(w=>`- [${w.title}](${article}${workPath(w)}): ${w.year} ${w.role}`).join('\n'),
     '## 研究と学生時代の制作',
-    researchWorks.map(w=>`- ${w.period} [${w.title}](${siteUrl}research/${w.id}/) — ${w.role}`).join('\n')
+    researchWorks.map(w=>`- [${w.title}](${siteUrl}research/${w.id}/): ${w.period} ${w.role}`).join('\n')
   ].join('\n\n')+'\n';
 }
 
@@ -144,6 +185,8 @@ export function buildForAI({root,data}) {
 `;
   fs.writeFileSync(path.join(dir,'index.html'),html);
   fs.writeFileSync(path.join(dir,'tatsuya-takemori.txt'),source);
+  fs.mkdirSync(path.join(dir,'works'),{recursive:true});
+  for(const [file,text] of excerpts(data,source))fs.writeFileSync(path.join(dir,file),text);
   fs.writeFileSync(path.join(root,'llms.txt'),overview(data,source));
   console.log(`Built For AI: ${source.length} characters, Markdown and text.`);
 }

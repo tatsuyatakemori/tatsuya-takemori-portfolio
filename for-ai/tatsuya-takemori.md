@@ -1203,6 +1203,14 @@ NHK京都放送局・夕方のニュース
 
 ## 関連リンク
 
+- [概要と作品索引](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/llms.txt)からは、作品ごとに竹森の担当、制作記録、出典をまとめて読める。
+- [設計と制作の進め方（Markdown）](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/for-ai/design.md)には、設計の考え方、共同制作での役割、開発や調査でのAIの使い方を抜粋した。
 - [ポートフォリオ](https://tatsuyatakemori.github.io/tatsuya-takemori-portfolio/)
 - [Abstract Engine](https://abstractengine.com/)
 - [本人の制作記録](https://tattatatakemori.hatenablog.com/entry/2018/05/18/164650)
+
+### この資料の索引で試したこと
+
+索引だけをAIに渡し、竹森が制作で大切にしていることと、AIをどう使っているかを紹介するように頼んだ。最初の索引では作品ごとの担当は伝わったが、AIの使い方は資料から分からないという答えが返ってきた。
+
+そこで、開発にAIを使う理由と灯具の例を添え、別の会話で同じ質問をした。今度は、竹森が設計した回路や支持構造と、Codexを使ったファームウェアの制作が区別されていた。両方の索引を一度ずつ試した結果をもとに、今の索引にはリンク先を開かなくても分かる短い説明を添えている。

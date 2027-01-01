@@ -4,14 +4,14 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const source=read('for-ai/tatsuya-takemori.md'), html=read('for-ai/index.html');
 assert.equal(read('for-ai/tatsuya-takemori.txt'),source);
 const home=read('index.html');
 assert(home.includes('href="#for-ai" data-section="for-ai"'));
 assert(home.includes('<section id="for-ai"'));
 assert(home.includes('href="for-ai/tatsuya-takemori.md"'));
-const {renderForAI,headingId,siteUrl,overview}=await import('./for-ai-page.mjs');
+const {renderForAI,headingId,siteUrl,overview,excerpts}=await import('./for-ai-page.mjs');
 assert(home.includes('<article class="ai-document">'+renderForAI(source,{embedded:true})+'</article>'));
 assert(html.includes('<article class="ai-document">'+renderForAI(source)+'</article>'));
 assert.equal((home.match(/<h1\b/g)||[]).length,1);
@@ -47,18 +47,42 @@ assert(home.includes('href="llms.txt"') && html.includes('href="../llms.txt"'));
 const profile=JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
 assert.equal(profile.mainEntity.name,d.profile.nameJa.replaceAll(' ',''));
 assert.equal(profile.mainEntity.worksFor.name,d.profile.affiliation);
-for (const [,url] of short.matchAll(/\]\((https:[^)]+)\)/g)) {
+const entries=short.split('\n').filter(line=>line.startsWith('- '));
+const refs=[...short.matchAll(/\]\((https:[^)]+)\)/g)].map(m=>m[1]);
+assert.equal(entries.length,refs.length,'One link per line in llms.txt');
+for(const line of entries)assert.match(line,/^- \[[^\]]+\]\(https:\/\/[^)]+\)(?:: .+)?$/);
+for (const url of refs) {
   assert(url.startsWith(siteUrl),url);
   const [file,id]=url.slice(siteUrl.length).split('#');
   const text=read(!file || file.endsWith('/') ? file+'index.html' : file);
   if(id)assert(text.includes(`id="${id}"`),url);
 }
+const downloads=excerpts(d,source);
+assert.equal(downloads.size,1+d.works.length);
+for(const [name,body] of downloads){
+  assert.equal(read('for-ai/'+name),body);
+  assert(refs.includes(siteUrl+'for-ai/'+name),'Missing from index: '+name);
+  assert.equal((body.match(/^# /gm)||[]).length,1);
+  assert(!body.includes('\uFFFD'));
+  for(const [,id] of body.matchAll(/\/for-ai\/#(section-[\da-f]+)/g))assert(ids.includes(id),id);
+}
+const design=read('for-ai/design.md');
+for(const text of ['手段を先に決めず','共同制作での関わり方','植物知性','回路と支持構造','Codex','調査やプロジェクト管理'])assert(design.includes(text),text);
+for(const term of ['自分で試せる','glyphline192','Codex'])assert(short.includes(term),term);
 for(const work of d.works) {
   const id=headingId(work.title);
-  assert(short.includes(`[${work.title}](${siteUrl}for-ai/#${id}) — ${work.role}`));
+  const file=`for-ai/works/${work.id}.md`, record=read(file);
+  assert(entries.includes(`- [${work.title}](${siteUrl}${file}): ${work.year} ${work.role}`));
+  assert(record.startsWith('# '+work.title+'\n'));
+  assert.equal((record.match(/^担当：/gm)||[]).length,1);
+  for(const text of ['時期：'+work.year,'担当：'+work.role,work.link,siteUrl+'for-ai/#'+id])assert(record.includes(text),file+' '+text);
   assert(home.includes(`class="work-record" href="#ai-${id}"`));
   assert(html.includes(`<a href="#${id}"><span>${work.year}</span>`));
 }
+for(const item of d.researchWorks){
+  assert(entries.includes(`- [${item.title}](${siteUrl}research/${item.id}/): ${item.period} ${item.role}`));
+}
+console.log(`PASS: ${entries.length} index links, ${downloads.size} independently readable Markdown records.`);
 const lines=source.replaceAll('\r','').split(/^## /m);
 function checkSection(title,entries,fields){
  const section=lines.find(part=>part.startsWith(title+'\n'));
@@ -92,5 +116,6 @@ for(const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
  if(anchor)assert(fs.readFileSync(target,'utf8').includes(`id="${anchor}"`));
 }
 const releaseFiles=fs.readdirSync(path.join(root,'for-ai')).sort();
-assert.deepEqual(releaseFiles,['index.html','styles.css','tatsuya-takemori.md','tatsuya-takemori.txt']);
+assert.deepEqual(releaseFiles,['design.md','index.html','styles.css','tatsuya-takemori.md','tatsuya-takemori.txt','works']);
+assert.deepEqual(fs.readdirSync(path.join(root,'for-ai','works')).sort(),Array.from(d.works,w=>w.id+'.md').sort());
 console.log('PASS: For AI navigation, rendered content, Markdown/text parity, links, disclosure boundaries and release file allowlist.');
